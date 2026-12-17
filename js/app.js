@@ -59,8 +59,35 @@
     }
   }
 
-  /* ---------- Navigation & View Switching ---------- */
-  function switchView(viewName) {
+  /* ---------- Navigation & View Switching (SPA Routing) ---------- */
+  const ROUTE_TO_VIEW = {
+    "/": "home",
+    "/index.html": "home",
+    "/home": "home",
+    "/services": "services",
+    "/schemes": "services",
+    "/complaints": "complaints",
+    "/offices": "offices",
+    "/ai": "ai"
+  };
+
+  const VIEW_TO_ROUTE = {
+    home: "/",
+    services: "/services",
+    complaints: "/complaints",
+    offices: "/offices",
+    ai: "/ai"
+  };
+
+  function resolveInitialViewFromUrl() {
+    if (window.location.protocol === "file:") return "home";
+    const path = (window.location.pathname || "/").replace(/\/+$/, "") || "/";
+    return ROUTE_TO_VIEW[path] || "home";
+  }
+
+  function switchView(viewName, options = {}) {
+    const pushState = options.pushState !== false;
+
     if (viewName === "ai" && window.innerWidth >= 1024) {
       // On desktop, AI Sahayak is always open in split screen; focus its input
       const input = $("#aiChatInput");
@@ -78,6 +105,10 @@
       btn.classList.toggle("active", btn.dataset.view === viewName);
     });
 
+    $$(".mq-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === viewName);
+    });
+
     $$(".bottom-nav-item").forEach((btn) => {
       const target = btn.dataset.view;
       const isActive =
@@ -85,6 +116,13 @@
         (target === "services" && (viewName === "complaints" || viewName === "offices"));
       btn.classList.toggle("active", isActive);
     });
+
+    if (pushState && window.location.protocol !== "file:") {
+      const targetUrl = VIEW_TO_ROUTE[viewName] || "/";
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({ view: viewName }, "", targetUrl);
+      }
+    }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -426,7 +464,13 @@
           </div>
         </div>
         <div class="scheme-card-actions">
-          <span class="scheme-verified-mini">✓ Verified • ${escapeHtml(s.lastVerified)}</span>
+          <a
+            href="${escapeHtml(s.portalUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="scheme-verified-mini"
+            style="text-decoration:none;"
+          >✓ Official Portal ↗</a>
           <button
             class="${s.ctaPrimary ? "btn-primary-pill" : "btn-outline-pill"} js-scheme-detail-btn"
             data-scheme-id="${escapeHtml(s.id)}"
@@ -609,6 +653,12 @@
     return DATA.publicOffices.filter((o) => o.district === "Sitamarhi");
   }
 
+  function getGoogleMapsUrl(office) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${office.name}, ${office.address}`
+    )}`;
+  }
+
   function renderNearbyHelp() {
     const promptState = $("#nearbyPromptState");
     const resolvedState = $("#nearbyResolvedState");
@@ -642,7 +692,7 @@
               <strong>${escapeHtml(o.name)}</strong>
               <span>${escapeHtml(o.distanceKm)} away • ${escapeHtml(o.phone)}</span>
             </div>
-            <button class="btn-primary-pill js-mini-dir-btn" data-office-id="${escapeHtml(o.id)}" type="button" style="padding:7px 12px;font-size:0.76rem;">Directions</button>
+            <a class="btn-primary-pill" href="${getGoogleMapsUrl(o)}" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;font-size:0.76rem;text-decoration:none;">Directions ↗</a>
           </div>
         `
           )
@@ -651,9 +701,6 @@
     `;
 
     $("#jumpAllOfficesBtn").addEventListener("click", () => switchView("offices"));
-    $$(".js-mini-dir-btn", resolvedState).forEach((b) => {
-      b.addEventListener("click", () => openOfficeDirectionsModal(b.dataset.officeId));
-    });
   }
 
   function handleAllowLocation() {
@@ -725,7 +772,8 @@
             <p class="office-meta">📍 ${escapeHtml(o.address)}</p>
             <p class="office-meta">🕒 ${escapeHtml(o.hours)}</p>
             <div class="office-actions">
-              <button class="btn-primary-pill js-office-dir-btn" data-office-id="${escapeHtml(o.id)}" type="button" style="padding:7px 14px;font-size:0.78rem;">Get Directions</button>
+              <a class="btn-primary-pill" href="${getGoogleMapsUrl(o)}" target="_blank" rel="noopener noreferrer" style="padding:7px 14px;font-size:0.78rem;text-decoration:none;">Get Directions ↗</a>
+              <button class="btn-outline-pill js-office-dir-btn" data-office-id="${escapeHtml(o.id)}" type="button" style="padding:6px 12px;font-size:0.76rem;">Map Preview</button>
               <a class="call-chip" href="tel:${escapeHtml(o.phone)}">📞 ${escapeHtml(o.phone)}</a>
             </div>
           </div>
@@ -739,6 +787,12 @@
 
     $$(".js-office-dir-btn", grid).forEach((el) => {
       el.addEventListener("click", () => openOfficeDirectionsModal(el.dataset.officeId));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openOfficeDirectionsModal(el.dataset.officeId);
+        }
+      });
     });
   }
 
@@ -746,9 +800,7 @@
     const office = DATA.publicOffices.find((o) => o.id === officeId);
     if (!office) return;
 
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${office.name}, ${office.address}`
-    )}`;
+    const mapsUrl = getGoogleMapsUrl(office);
 
     const modal = $("#detailModal");
     const content = $("#detailModalContent");
@@ -831,6 +883,12 @@
       `
       )
       .join("");
+
+    const portalBtn = $("#goOfficialPortalBtn");
+    if (portalBtn && state.selectedComplaintCategory) {
+      portalBtn.href = state.selectedComplaintCategory.portalUrl;
+      portalBtn.textContent = `Go to ${state.selectedComplaintCategory.title} Portal →`;
+    }
 
     $$(".category-row-btn", list).forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1251,8 +1309,8 @@
         intro: `Here is how Jan Sahayak can help with "${userText}" in ${state.district}, Bihar:`,
         steps: "Browse Schemes & Services for eligibility, or visit RTPS Bihar (serviceonline.bihar.gov.in) for certificates and Lok Shikayat for grievances.",
         documents: "Keep Aadhaar Card, Residence Certificate (RTPS), and Aadhaar-seeded Bank Passbook ready.",
-        portalLabel: "Government of Bihar Unified Portal",
-        portalUrl: "https://state.bihar.gov.in/",
+        portalLabel: "ServicePlus / RTPS Bihar Citizen Portal",
+        portalUrl: "https://serviceonline.bihar.gov.in/",
         verifiedDate: DATA.lastUpdated
       }
     };
@@ -1297,7 +1355,18 @@
       btn.addEventListener("click", () => switchView(btn.dataset.jump));
     });
 
+    window.addEventListener("popstate", () => {
+      const targetView = resolveInitialViewFromUrl();
+      switchView(targetView, { pushState: false });
+    });
+
     $("#brandHomeBtn").addEventListener("click", () => switchView("home"));
+    $("#brandHomeBtn").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        switchView("home");
+      }
+    });
 
     // District Selector
     $("#districtSelect").addEventListener("change", (e) => setDistrict(e.target.value));
@@ -1307,22 +1376,25 @@
       setDistrict(next);
     });
 
+    function dismissWelcomeModal() {
+      $("#welcomeModal").classList.add("hidden");
+      try { localStorage.setItem("jan_sahayak_welcomed", "1"); } catch (_) {}
+    }
+
     // Welcome Modal & Persona Switchers
     $$("[data-select-persona]").forEach((tile) => {
       tile.addEventListener("click", () => {
         setPersona(tile.dataset.selectPersona);
-        $("#welcomeModal").classList.add("hidden");
+        dismissWelcomeModal();
       });
     });
 
     $("#continueAllBtn").addEventListener("click", () => {
       setPersona("all");
-      $("#welcomeModal").classList.add("hidden");
+      dismissWelcomeModal();
     });
 
-    $("#closeWelcomeModalBtn").addEventListener("click", () => {
-      $("#welcomeModal").classList.add("hidden");
-    });
+    $("#closeWelcomeModalBtn").addEventListener("click", dismissWelcomeModal);
 
     $("#openWelcomeModalBtn").addEventListener("click", () => {
       $("#welcomeModal").classList.remove("hidden");
@@ -1455,9 +1527,6 @@
       state.complaintTrackerMode = !state.complaintTrackerMode;
       renderComplaintWorkspace();
     });
-    $("#goOfficialPortalBtn").addEventListener("click", () => {
-      window.open(state.selectedComplaintCategory.portalUrl, "_blank", "noopener,noreferrer");
-    });
     $("#escalateComplaintBtn").addEventListener("click", openEscalationModal);
 
     // AI Chat Controls
@@ -1544,7 +1613,10 @@
       if (e.target.id === "detailModal") $("#detailModal").classList.add("hidden");
     });
     $("#welcomeModal").addEventListener("click", (e) => {
-      if (e.target.id === "welcomeModal") $("#welcomeModal").classList.add("hidden");
+      if (e.target.id === "welcomeModal") {
+        $("#welcomeModal").classList.add("hidden");
+        try { localStorage.setItem("jan_sahayak_welcomed", "1"); } catch (_) {}
+      }
     });
   }
 
@@ -1563,6 +1635,17 @@
     renderComplaintWorkspace();
     seedInitialChat();
     bindEvents();
+
+    const initialView = resolveInitialViewFromUrl();
+    if (initialView !== "home") {
+      switchView(initialView, { pushState: false });
+    } else {
+      let alreadyWelcomed = false;
+      try { alreadyWelcomed = localStorage.getItem("jan_sahayak_welcomed") === "1"; } catch (_) {}
+      if (!alreadyWelcomed) {
+        $("#welcomeModal").classList.remove("hidden");
+      }
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

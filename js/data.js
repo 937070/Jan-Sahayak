@@ -52,7 +52,7 @@ window.JAN_SAHAYAK_DATA = {
     {
       id: "n1",
       title: "PM Scholarship & Post-Matric Portal Open",
-      detail: "Apply online via pmsonline.bih.nic.in before 31 Dec 2026.",
+      detail: "Apply online via scholarships.gov.in before 31 Dec 2026.",
       time: "Today • Verified",
       unread: true,
       targetView: "services",
@@ -130,8 +130,8 @@ window.JAN_SAHAYAK_DATA = {
       icon: "🎓",
       ctaLabel: "Apply Now",
       ctaPrimary: true,
-      portalName: "Bihar Post-Matric & National Scholarship Portal",
-      portalUrl: "https://pmsonline.bih.nic.in/",
+      portalName: "National Scholarship Portal (NSP)",
+      portalUrl: "https://scholarships.gov.in/",
       lastVerified: "12 Dec 2026",
       eligibility: [
         "Permanent resident (domicile) of Bihar",
@@ -146,8 +146,8 @@ window.JAN_SAHAYAK_DATA = {
         "Previous exam marksheet & Bank Passbook"
       ],
       steps: [
-        "Visit pmsonline.bih.nic.in (or scholarships.gov.in for Central PM Scholarship).",
-        "Complete student registration using Aadhaar & mobile OTP.",
+        "Visit scholarships.gov.in (National Scholarship Portal for Central & Bihar schemes).",
+        "Complete One-Time Registration (OTR) using Aadhaar & mobile OTP.",
         "Upload Residence, Income, Caste, and Bonafide certificates.",
         "Submit final form and track verification from your institute and district nodal officer."
       ]
@@ -221,25 +221,25 @@ window.JAN_SAHAYAK_DATA = {
       icon: "💼",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "Mukhyamantri Udyami Yojana Portal",
-      portalUrl: "https://udyami.bihar.gov.in/",
-      lastVerified: "10 Dec 2026",
+      portalName: "JanSamarth National Credit & Business Loan Portal",
+      portalUrl: "https://www.jansamarth.in/",
+      lastVerified: "12 Dec 2026",
       eligibility: [
         "Permanent resident of Bihar aged 18–50 years",
-        "Minimum educational qualification: 10+2 / ITI / Polytechnic / Diploma",
-        "Proprietorship, Partnership, or LLP/Pvt Ltd registered in Bihar"
+        "Minimum educational qualification: 10+2 / ITI / Polytechnic / Diploma (for Mudra/PMEGP/Udyami)",
+        "Proprietorship, Partnership, or Udyam-registered MSME unit in Bihar"
       ],
       documents: [
         "Residence, Caste & Educational Certificates",
-        "Aadhaar Card, PAN Card & Cancelled Cheque",
+        "Aadhaar Card, PAN Card & Udyam Registration (udyamregistration.gov.in)",
         "Project Report (DPR) for proposed manufacturing/service unit",
         "Current Bank Account statement"
       ],
       steps: [
-        "Create an account on udyami.bihar.gov.in during active application window.",
-        "Choose applicable category (Yuva, Mahila, SC/ST, or EBC Udyami).",
+        "Register your MSME on udyamregistration.gov.in and visit jansamarth.in.",
+        "Select Business Activity / PMEGP / Mudra Loan and check subsidy eligibility.",
         "Upload project report and KYC documents.",
-        "Shortlisted applicants receive training & 3-tranche disbursement via District Industries Centre (DIC)."
+        "Submit to your Bihar bank branch / District Industries Centre (DIC) for sanction."
       ]
     },
     {
@@ -309,9 +309,9 @@ window.JAN_SAHAYAK_DATA = {
       icon: "📚",
       ctaLabel: "Apply Now",
       ctaPrimary: true,
-      portalName: "Medhasoft Bihar Portal",
-      portalUrl: "https://medhasoft.bih.nic.in/",
-      lastVerified: "11 Dec 2026",
+      portalName: "Bihar 7 Nishchay Youth & Education Portal",
+      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      lastVerified: "12 Dec 2026",
       eligibility: [
         "Unmarried girl resident of Bihar passing 10+2 (₹25,000) or Graduation (₹50,000)",
         "Result declared by Bihar School Examination Board or recognized Bihar University"
@@ -322,9 +322,9 @@ window.JAN_SAHAYAK_DATA = {
         "Student's own Aadhaar-linked Bank Account"
       ],
       steps: [
-        "Go to medhasoft.bih.nic.in and click Student Registration.",
+        "Visit 7nishchay-yuvaupmission.bihar.gov.in (or scholarships.gov.in for NSP schemes).",
         "Verify university/board roll number and mobile OTP.",
-        "Confirm bank details and lock application before deadline."
+        "Confirm bank details and submit application before deadline."
       ]
     },
     {
@@ -336,8 +336,8 @@ window.JAN_SAHAYAK_DATA = {
       icon: "🍚",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "e-PDS Bihar Ration Portal",
-      portalUrl: "https://epds.bihar.gov.in/",
+      portalName: "Bihar Smart PDS 2.0 Ration Portal",
+      portalUrl: "https://br.smartpds.nic.in/",
       lastVerified: "12 Dec 2026",
       eligibility: [
         "Eligible household resident of Bihar not owning four-wheeler/govt job above threshold",
@@ -350,7 +350,7 @@ window.JAN_SAHAYAK_DATA = {
         "Family group photograph & signed Form-Ka"
       ],
       steps: [
-        "Visit epds.bihar.gov.in and log in via Jan Parichay / MeriPehchaan.",
+        "Visit br.smartpds.nic.in (or serviceonline.bihar.gov.in) and log in via Jan Parichay.",
         "Click 'Apply for New Ration Card' or 'Correction/Addition'.",
         "Upload family Aadhaar, RTPS certificates, and submit to SDO office."
       ]
@@ -397,8 +397,8 @@ window.JAN_SAHAYAK_DATA = {
       subtitle: "PDS dealer less weight, denial of grain, Ration card hold",
       icon: "🧺",
       department: "District Supply Officer (DSO) & Food & Consumer Dept",
-      portalName: "e-PDS Bihar Toll-Free 1967 / Lok Shikayat",
-      portalUrl: "https://epds.bihar.gov.in/",
+      portalName: "Bihar Lok Shikayat & Smart PDS Grievance",
+      portalUrl: "https://lokshikayat.bihar.gov.in/",
       slaDays: "7–10 working days",
       escalationOfficer: "District Supply Officer (DSO), Collectorate Sitamarhi"
     },
@@ -694,10 +694,10 @@ window.JAN_SAHAYAK_DATA = {
     {
       keywords: ["scholarship", "student", "post matric", "pm scholarship", "sc", "st", "obc", "छात्रवृत्ति"],
       intro: "Yes, you may be eligible if you are a Bihar resident and meet the income criteria. Here are the verified details for 2026:",
-      steps: "Register on pmsonline.bih.nic.in (or scholarships.gov.in for Central PM Scholarship), verify Aadhaar & upload institute bonafide certificate.",
+      steps: "Register on scholarships.gov.in (National Scholarship Portal), complete OTR with Aadhaar & upload your institute bonafide certificate.",
       documents: "Aadhaar Card, Residence & Caste Certificate (RTPS), Income Certificate, Fee Receipt, Bonafide & Bank Passbook.",
-      portalLabel: "Bihar Post-Matric & PM Scholarship Portal",
-      portalUrl: "https://pmsonline.bih.nic.in/",
+      portalLabel: "National Scholarship Portal (NSP)",
+      portalUrl: "https://scholarships.gov.in/",
       verifiedDate: "12 Dec 2026"
     },
     {
@@ -729,12 +729,12 @@ window.JAN_SAHAYAK_DATA = {
     },
     {
       keywords: ["business", "loan", "udyami", "startup", "msme", "credit card", "उद्यमी", "व्यापार"],
-      intro: "Bihar offers up to ₹10 Lakh under Mukhyamantri Udyami Yojana (with 50% grant) and ₹4 Lakh Student Credit Card:",
-      steps: "Visit udyami.bihar.gov.in, choose your eligible category, upload your Project Report (DPR) & KYC, and verify via District Industries Centre (DIC).",
-      documents: "Aadhaar, PAN, Residence & Caste Certificate, 10+2/Diploma marksheet, Cancelled Cheque, and Project Report.",
-      portalLabel: "Mukhyamantri Udyami Yojana Portal",
-      portalUrl: "https://udyami.bihar.gov.in/",
-      verifiedDate: "10 Dec 2026"
+      intro: "Bihar entrepreneurs can apply for PMEGP/Mudra business subsidies on JanSamarth and ₹4 Lakh Student Credit Card via 7 Nishchay:",
+      steps: "Visit jansamarth.in (and udyamregistration.gov.in for MSME registration), select your loan scheme, upload Project Report (DPR) & KYC.",
+      documents: "Aadhaar, PAN, Residence & Caste Certificate, Udyam Registration, Cancelled Cheque, and Project Report.",
+      portalLabel: "JanSamarth Credit & Business Subsidy Portal",
+      portalUrl: "https://www.jansamarth.in/",
+      verifiedDate: "12 Dec 2026"
     },
     {
       keywords: ["pension", "senior", "old age", "widow", "ration card", "aadhaar", "pan", "पेंशन", "राशन"],

@@ -75,6 +75,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 120;
+  pointer-events: none;
 }
 .tricolor-ribbon .saffron { background: #FF9933; }
 .tricolor-ribbon .white { background: #FFFFFF; }
@@ -502,6 +503,8 @@ a {
 }
 
 .instant-search-dropdown {
+  position: relative;
+  z-index: 40;
   margin-top: 8px;
   background: #FFFFFF;
   color: var(--text-primary);
@@ -1996,6 +1999,38 @@ a {
   to { height: 16px; }
 }
 
+.modal-overlay.hidden,
+.voice-toast.hidden {
+  pointer-events: none;
+}
+
+/* Mobile Quick Section Switcher */
+.mobile-quick-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+  scrollbar-width: none;
+}
+
+.mq-pill {
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.mq-pill.active {
+  background: var(--green-deep);
+  color: #FFFFFF;
+  border-color: var(--green-deep);
+}
+
 .empty-state {
   background: #FFFFFF;
   border: 1px dashed var(--border-strong);
@@ -2058,7 +2093,8 @@ a {
 @media (min-width: 1024px) {
   .mobile-only,
   .mobile-bottom-nav,
-  .mobile-ai-nav-only {
+  .mobile-ai-nav-only,
+  .mobile-quick-tabs {
     display: none !important;
   }
 

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jan Sahayak (जन सहायक) — Bihar Government Services & Citizen Portal</title>
   <meta name="description" content="Government services, made simple — Find schemes, documents, nearby public offices, AI help, and grievance tracking for Bihar citizens." />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <!-- Subtle Top Tricolor Accent Line -->
@@ -105,6 +105,14 @@
   <!-- Main Workspace: Desktop Split Layout (Main Content + Split-Screen AI Assistant) -->
   <div class="portal-shell">
     <main class="main-stage" id="mainStage">
+      <!-- Mobile/Tablet Quick Section Bar (for 1-tap access to Complaints & Offices) -->
+      <nav class="mobile-quick-tabs" aria-label="Quick Section Switcher">
+        <button class="mq-pill active" data-view="home" type="button">🏠 Home</button>
+        <button class="mq-pill" data-view="services" type="button">📋 Schemes</button>
+        <button class="mq-pill" data-view="complaints" type="button">📣 Complaints</button>
+        <button class="mq-pill" data-view="offices" type="button">📍 Offices</button>
+        <button class="mq-pill" data-view="ai" type="button">🤖 AI Help</button>
+      </nav>
 
       <!-- VIEW 1: HOME DASHBOARD -->
       <section id="view-home" class="view-section active" aria-labelledby="homeGreeting">
@@ -376,9 +384,16 @@
             <div id="complaintCategoryList" class="category-list"></div>
 
             <div class="complaint-portal-actions">
-              <button id="goOfficialPortalBtn" class="btn-primary-full" type="button">
-                Go to Official Complaint Portal →
-              </button>
+              <a
+                id="goOfficialPortalBtn"
+                class="btn-primary-full"
+                href="https://police.bihar.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display:inline-flex;justify-content:center;align-items:center;text-decoration:none;"
+              >
+                Go to Complaint Portal →
+              </a>
               <button id="escalateComplaintBtn" class="escalate-link-btn" type="button">
                 Or Escalate Complaint (DM / Lok Shikayat)
               </button>
@@ -510,7 +525,7 @@
   </nav>
 
   <!-- WELCOME & PERSONA ONBOARDING MODAL -->
-  <div id="welcomeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+  <div id="welcomeModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
     <div class="modal-card welcome-modal-card">
       <button class="modal-close-btn" id="closeWelcomeModalBtn" type="button" aria-label="Close welcome modal">✕</button>
       <div class="welcome-top-curve">
@@ -576,8 +591,8 @@
     <span id="voiceToastText">Listening... Speak your query</span>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/supabase-client.js"></script>
-  <script src="js/app.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/supabase-client.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>
