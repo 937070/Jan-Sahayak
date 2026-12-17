@@ -1209,12 +1209,21 @@
   }
 
   /* ---------- AI Sahayak Chat Engine ---------- */
+  const AI_QUICK_SUGGESTIONS = [
+    { label: "Scholarships & Eligibility", prompt: "Am I eligible for a scholarship?" },
+    { label: "Caste / Income / Residence Cert", prompt: "How to apply for a caste/income certificate?" },
+    { label: "PM-KISAN & Seed Subsidy", prompt: "PM-KISAN & farmer subsidy help" },
+    { label: "Student Credit Card & Loans", prompt: "Student Credit Card & Mudra loan" },
+    { label: "Ration Card & Pension", prompt: "Ration card & old age pension eligibility" },
+    { label: "File FIR / Complaint", prompt: "How to register a complaint or police FIR?" }
+  ];
+
   function seedInitialChat() {
     state.chatMessages = [
       {
         role: "bot",
         type: "plain",
-        text: "Hello! I am your AI Sahayak. Ask me anything about government schemes, services or complaint process."
+        text: "Hello! I am your AI Sahayak. Ask me anything about government schemes, certificates, farmer subsidies, loans, ration cards, or complaints."
       },
       {
         role: "user",
@@ -1229,6 +1238,21 @@
     renderChatMessages();
   }
 
+  function renderInlineChipsHtml(chips) {
+    return `
+      <div class="bot-inline-chips">
+        ${chips
+          .map(
+            (c) =>
+              `<button type="button" class="prompt-chip js-inline-prompt-chip" data-inline-prompt="${escapeHtml(
+                c.prompt
+              )}">${escapeHtml(c.label)}</button>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   function renderChatMessages() {
     const area = $("#aiMessagesArea");
     if (!area) return;
@@ -1239,6 +1263,17 @@
           return `
             <div class="chat-row user">
               <div class="chat-bubble">${escapeHtml(msg.text)}</div>
+            </div>
+          `;
+        }
+
+        if (msg.type === "typing") {
+          return `
+            <div class="chat-row bot" aria-label="AI Sahayak is typing">
+              <div class="chat-bot-badge" aria-hidden="true">🤖</div>
+              <div class="chat-bubble">
+                <div class="bot-typing-dots"><span></span><span></span><span></span></div>
+              </div>
             </div>
           `;
         }
@@ -1264,6 +1299,18 @@
           `;
         }
 
+        if (msg.type === "chips") {
+          return `
+            <div class="chat-row bot">
+              <div class="chat-bot-badge" aria-hidden="true">🤖</div>
+              <div class="chat-bubble">
+                <div>${escapeHtml(msg.text)}</div>
+                ${renderInlineChipsHtml(msg.chips || AI_QUICK_SUGGESTIONS)}
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div class="chat-row bot">
             <div class="chat-bot-badge" aria-hidden="true">🤖</div>
@@ -1273,58 +1320,142 @@
       })
       .join("");
 
+    $$(".js-inline-prompt-chip", area).forEach((chip) => {
+      chip.addEventListener("click", () => {
+        sendUserChatMessage(chip.dataset.inlinePrompt, "chip");
+      });
+    });
+
     area.scrollTop = area.scrollHeight;
   }
 
+  function matchesTerm(normalizedText, term) {
+    const t = term.toLowerCase();
+    // Use substring for non-ASCII (Devanagari) or multi-word phrases, strict word boundary for ASCII words
+    if (/[^\x00-\x7F]/.test(t) || t.includes(" ") || t.includes("-") || t.includes("/")) {
+      return normalizedText.includes(t);
+    }
+    const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`\\b${escaped}\\b`, "i").test(normalizedText);
+  }
+
+  function scoreKnowledgeEntry(normalizedText, entry) {
+    let score = 0;
+    if (Array.isArray(entry.phrases)) {
+      for (const phrase of entry.phrases) {
+        if (matchesTerm(normalizedText, phrase)) score += 5;
+      }
+    }
+    if (Array.isArray(entry.keywords)) {
+      for (const kw of entry.keywords) {
+        if (matchesTerm(normalizedText, kw)) score += 2;
+      }
+    }
+    return score;
+  }
+
   function findAiResponse(userText) {
-    const q = userText.toLowerCase();
+    const raw = userText.trim();
+    const q = raw.toLowerCase().replace(/\s+/g, " ");
+
+    // 1. Score all domain knowledge intents first
+    let bestEntry = null;
+    let bestScore = 0;
     for (const entry of DATA.aiKnowledgeBase) {
-      if (entry.keywords.some((kw) => q.includes(kw))) {
-        return { role: "bot", type: "structured", data: entry };
+      const s = scoreKnowledgeEntry(q, entry);
+      if (s > bestScore) {
+        bestScore = s;
+        bestEntry = entry;
       }
     }
 
-    // Check if user asks about local offices or Sitamarhi
-    if (q.includes("office") || q.includes("thana") || q.includes("sho") || q.includes("bdo") || q.includes("sitamarhi")) {
+    // 2. Check for Nearby Public Office / District Help Desk intent
+    const officeTerms = ["office", "offices", "help desk", "collectorate", "directions", "nearest", "nearby", "location", "address", "contact", "phone", "sitamarhi", "muzaffarpur", "sheohar", "darbhanga", "madhubani", "patna"];
+    const officeScore = officeTerms.reduce((acc, term) => (matchesTerm(q, term) ? acc + 2 : acc), 0);
+
+    if (officeScore > bestScore && officeScore > 0) {
       const offices = getDistrictOffices(state.district);
-      const first = offices[0];
+      const policeOff = offices.find((o) => o.type === "Police Station") || offices[0];
+      const blockOff = offices.find((o) => o.type === "Block Office") || offices[1] || offices[0];
       return {
         role: "bot",
         type: "structured",
         data: {
-          intro: `Here is verified public office assistance for ${state.district}, Bihar:`,
-          steps: `Visit ${first.name} (${first.address}) or open the Nearby Offices tab for SHO, BDO, and District Help Desk directions.`,
-          documents: `Carry Aadhaar Card & application receipt. Helpline: ${first.phone}.`,
-          portalLabel: `${state.district} District Administration Directory`,
+          intro: `Here are verified public office contacts for ${state.district}, Bihar:`,
+          steps: `Nearest Police Station: ${policeOff.name} (${policeOff.phone}). Block Office: ${blockOff.name} (${blockOff.phone}). Open the Nearby Offices tab for Google Maps directions.`,
+          documents: `Carry Aadhaar Card & any RTPS / application receipt when visiting (${policeOff.address}).`,
+          portalLabel: `${state.district} District Administration Portal`,
           portalUrl: "https://sitamarhi.nic.in/",
           verifiedDate: DATA.lastUpdated
         }
       };
     }
 
+    // 3. Return highest-scoring verified scheme/service intent
+    if (bestEntry && bestScore > 0) {
+      if (bestEntry.id === "police_complaints" && !matchesTerm(q, "police") && !matchesTerm(q, "fir") && !matchesTerm(q, "cyber")) {
+        return {
+          role: "bot",
+          type: "structured",
+          data: {
+            ...bestEntry,
+            portalLabel: "Bihar Lok Shikayat Nivaran Portal",
+            portalUrl: "https://lokshikayat.bihar.gov.in/"
+          }
+        };
+      }
+      return { role: "bot", type: "structured", data: bestEntry };
+    }
+
+    // 4. Greetings, Thanks & General Help (when no specific scheme was matched)
+    const thankTerms = ["thanks", "thank you", "thankyou", "thx", "dhanyawad", "shukriya"];
+    if (thankTerms.some((t) => matchesTerm(q, t))) {
+      return {
+        role: "bot",
+        type: "chips",
+        text: `You're welcome! Let me know if you need help with any Bihar government service in ${state.district}. You can also pick a quick topic below:`,
+        chips: AI_QUICK_SUGGESTIONS.slice(0, 4)
+      };
+    }
+
+    const greetTerms = ["hi", "hello", "hey", "namaste", "good morning", "good afternoon", "good evening", "help", "who are you", "what can you do", "menu", "options"];
+    if (greetTerms.some((t) => matchesTerm(q, t))) {
+      return {
+        role: "bot",
+        type: "chips",
+        text: `Namaste! I am AI Sahayak for ${state.district}, Bihar. I can guide you on eligibility, required documents, and official portals. Choose a topic or type your question:`,
+        chips: AI_QUICK_SUGGESTIONS
+      };
+    }
+
+    // 5. Smart Polite Fallback (no match found)
     return {
       role: "bot",
-      type: "structured",
-      data: {
-        intro: `Here is how Jan Sahayak can help with "${userText}" in ${state.district}, Bihar:`,
-        steps: "Browse Schemes & Services for eligibility, or visit RTPS Bihar (serviceonline.bihar.gov.in) for certificates and Lok Shikayat for grievances.",
-        documents: "Keep Aadhaar Card, Residence Certificate (RTPS), and Aadhaar-seeded Bank Passbook ready.",
-        portalLabel: "ServicePlus / RTPS Bihar Citizen Portal",
-        portalUrl: "https://serviceonline.bihar.gov.in/",
-        verifiedDate: DATA.lastUpdated
-      }
+      type: "chips",
+      text: `I couldn't find an exact government scheme or service matching "${raw}". Try rephrasing with a topic like scholarships, RTPS certificates, PM-KISAN, loans, ration card, or complaints — or select one below:`,
+      chips: AI_QUICK_SUGGESTIONS
     };
   }
+
+  let aiReplyTimer = null;
 
   function sendUserChatMessage(text, channel = "chat") {
     const trimmed = text.trim();
     if (!trimmed) return;
 
+    // Remove any lingering typing indicator before appending user message
+    state.chatMessages = state.chatMessages.filter((m) => m.type !== "typing");
     state.chatMessages.push({ role: "user", text: trimmed });
+    state.chatMessages.push({ role: "bot", type: "typing" });
     renderChatMessages();
 
     const reply = findAiResponse(trimmed);
-    const matchedTopic = reply && reply.data ? reply.data.portalLabel : null;
+    const matchedTopic =
+      reply && reply.data
+        ? reply.data.portalLabel
+        : reply.type === "chips"
+        ? "Greeting / Topic Suggestions"
+        : null;
     const portalUrl = reply && reply.data ? reply.data.portalUrl : null;
 
     SUPA.insertRecord("ai_inquiries", {
@@ -1336,10 +1467,12 @@
       channel
     }).catch(() => {});
 
-    setTimeout(() => {
+    if (aiReplyTimer) clearTimeout(aiReplyTimer);
+    aiReplyTimer = setTimeout(() => {
+      state.chatMessages = state.chatMessages.filter((m) => m.type !== "typing");
       state.chatMessages.push(reply);
       renderChatMessages();
-    }, 320);
+    }, 450);
   }
 
   /* ---------- Event Binding ---------- */

@@ -692,58 +692,92 @@ window.JAN_SAHAYAK_DATA = {
 
   aiKnowledgeBase: [
     {
-      keywords: ["scholarship", "student", "post matric", "pm scholarship", "sc", "st", "obc", "छात्रवृत्ति"],
-      intro: "Yes, you may be eligible if you are a Bihar resident and meet the income criteria. Here are the verified details for 2026:",
-      steps: "Register on scholarships.gov.in (National Scholarship Portal), complete OTR with Aadhaar & upload your institute bonafide certificate.",
-      documents: "Aadhaar Card, Residence & Caste Certificate (RTPS), Income Certificate, Fee Receipt, Bonafide & Bank Passbook.",
+      id: "scholarships",
+      phrases: ["pm scholarship", "post matric", "post-matric", "kanya utthan", "scholarship eligibility", "sc/st scholarship", "obc scholarship"],
+      keywords: ["scholarship", "scholarships", "nsp", "stipend", "tuition", "fellowship", "merit", "sc/st", "obc", "ews", "छात्रवृत्ति"],
+      intro: "Yes, Bihar students may qualify for Post-Matric, Central Sector, and PM Scholarships (family income limit ₹2.5 Lakh–₹3 Lakh depending on category):",
+      steps: "Register on scholarships.gov.in (NSP), complete One-Time Registration (OTR) using Aadhaar, upload bonafide & RTPS certificates, and lock your application before the deadline.",
+      documents: "Aadhaar Card, Bihar Residence & Caste Certificate (RTPS), Income Certificate, Institute Bonafide & Fee Receipt, Previous Marksheet, and Aadhaar-seeded Bank Passbook.",
       portalLabel: "National Scholarship Portal (NSP)",
       portalUrl: "https://scholarships.gov.in/",
-      verifiedDate: "12 Dec 2026"
+      verifiedDate: "16 Dec 2026"
     },
     {
-      keywords: ["caste", "income", "residence", "domicile", "certificate", "rtps", "जाति", "आय", "निवास"],
-      intro: "You can apply online from home for Caste, Income, and Residence certificates in Bihar within 10 working days:",
-      steps: "Open serviceonline.bihar.gov.in → General Administration Dept → Choose Certificate at RO level → Select your Sitamarhi Block & Panchayat → Submit with Aadhaar.",
-      documents: "Aadhaar Card, Self-Declaration Form (PDF), and active mobile number for OTP & download link.",
+      id: "certificates_documents",
+      phrases: ["caste certificate", "income certificate", "residence certificate", "domicile certificate", "character certificate", "birth certificate", "pan card", "aadhaar card", "non creamy layer", "rtps bihar"],
+      keywords: ["caste", "income", "residence", "domicile", "certificate", "certificates", "rtps", "serviceplus", "aadhaar", "aadhar", "pan", "ncl", "character", "document", "documents", "जाति", "आय", "निवास"],
+      intro: "You can apply online from home for Caste, Income, Residence, EWS, and Character certificates in Bihar with a 10-working-day SLA:",
+      steps: "Open serviceonline.bihar.gov.in → General Administration Dept → Select Certificate at Revenue Officer (RO) level → Choose your District, Block & Panchayat/Ward → Upload Aadhaar & submit.",
+      documents: "Aadhaar Card (or Voter ID), Self-attested Declaration Form (PDF), and an active mobile number for OTP & digital certificate PDF download.",
       portalLabel: "RTPS / ServicePlus Bihar Portal",
       portalUrl: "https://serviceonline.bihar.gov.in/",
-      verifiedDate: "12 Dec 2026"
+      verifiedDate: "16 Dec 2026"
     },
     {
-      keywords: ["farmer", "kisan", "pm-kisan", "pm kisan", "seed", "subsidy", "agriculture", "किसान", "खाद", "बीज"],
-      intro: "Bihar farmers can access PM-KISAN (₹6,000/yr) and Rabi/Kharif Seed & Diesel subsidies through DBT Agriculture:",
-      steps: "Ensure your 13-digit Farmer Registration is active on dbtagriculture.bihar.gov.in and complete Aadhaar e-KYC at your Block Office or Vasudha Kendra.",
-      documents: "Aadhaar Card, Land Possession Certificate (LPC / Jamabandi), and Aadhaar-seeded Bank Passbook.",
+      id: "farmers_agriculture",
+      phrases: ["pm kisan", "pm-kisan", "seed subsidy", "crop insurance", "fasal bima", "diesel subsidy", "farmer registration", "dbt agriculture"],
+      keywords: ["farmer", "farmers", "kisan", "pm-kisan", "seed", "seeds", "fertilizer", "urea", "crop", "insurance", "irrigation", "agriculture", "krishi", "lpc", "jamabandi", "ekyc", "e-kyc", "किसान", "खाद", "बीज", "फसल"],
+      intro: "Bihar farmers can receive ₹6,000/year under PM-KISAN plus 50% Rabi/Kharif seed, diesel, and crop insurance subsidies via DBT Agriculture:",
+      steps: "Generate your 13-digit Farmer Registration ID at dbtagriculture.bihar.gov.in, apply under 'Online Application', and complete Aadhaar e-KYC at your Block Krishi Kendra or Vasudha Kendra.",
+      documents: "Aadhaar Card linked with mobile, Land Possession Certificate (LPC / Jamabandi), 13-digit DBT Farmer ID, and NPCI/Aadhaar-seeded Bank Passbook.",
       portalLabel: "DBT Agriculture Bihar Portal",
       portalUrl: "https://dbtagriculture.bihar.gov.in/",
-      verifiedDate: "12 Dec 2026"
+      verifiedDate: "16 Dec 2026"
     },
     {
-      keywords: ["complaint", "grievance", "police", "ration", "pds", "bdo", "block", "शिकायत"],
-      intro: "You can register and track civic complaints directly via Jan Sahayak or the Bihar Lok Shikayat portal:",
-      steps: "Go to Complaint Center → Choose Issue Category (Police, Block, Ration, Agriculture, Banking) → Submit details to generate a Tracking ID or escalate to DM / SDPGRO.",
-      documents: "Citizen Name, Mobile Number, Block/Ward location, and Application/Ration Card reference (if available).",
-      portalLabel: "Bihar Lok Shikayat Nivaran Portal",
-      portalUrl: "https://lokshikayat.bihar.gov.in/",
-      verifiedDate: "12 Dec 2026"
+      id: "student_credit_card",
+      phrases: ["student credit card", "bihar student credit card", "education loan", "higher education loan", "7 nishchay"],
+      keywords: ["drcc", "7nishchay", "education", "college", "polytechnic", "engineering", "btech"],
+      intro: "Under Bihar Student Credit Card Yojana (7 Nishchay), Class 12 pass Bihar students can get up to ₹4 Lakh education loan at 0%–4% simple interest:",
+      steps: "Register on 7nishchay-yuvaupmission.bihar.gov.in, submit course & fee details, and visit your District Registration & Counselling Center (DRCC) for original document verification.",
+      documents: "Aadhaar & PAN of student/co-applicant, Class 10 & 12 Marksheets, Admission Letter, Fee Structure, Residence Certificate, and Bank Passbook.",
+      portalLabel: "Bihar 7 Nishchay Student Credit Card Portal",
+      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      verifiedDate: "16 Dec 2026"
     },
     {
-      keywords: ["business", "loan", "udyami", "startup", "msme", "credit card", "उद्यमी", "व्यापार"],
-      intro: "Bihar entrepreneurs can apply for PMEGP/Mudra business subsidies on JanSamarth and ₹4 Lakh Student Credit Card via 7 Nishchay:",
-      steps: "Visit jansamarth.in (and udyamregistration.gov.in for MSME registration), select your loan scheme, upload Project Report (DPR) & KYC.",
-      documents: "Aadhaar, PAN, Residence & Caste Certificate, Udyam Registration, Cancelled Cheque, and Project Report.",
-      portalLabel: "JanSamarth Credit & Business Subsidy Portal",
+      id: "business_startups",
+      phrases: ["mudra loan", "business loan", "udyog aadhaar", "udyam registration", "bihar startup", "startup policy", "pmegp loan", "udyami yojana"],
+      keywords: ["business", "startup", "startups", "mudra", "udyam", "udyog", "udyami", "msme", "pmegp", "gst", "loan", "loans", "entrepreneur", "enterprise", "vyapar", "उद्यमी", "व्यापार"],
+      intro: "Bihar entrepreneurs and startups can apply for Mudra, PMEGP (up to 35% subsidy), and MSME credit-linked loans via JanSamarth & Udyam:",
+      steps: "Complete free MSME registration on udyamregistration.gov.in, then visit jansamarth.in to check subsidy eligibility, upload your Project Report (DPR), and submit to your bank/DIC.",
+      documents: "Aadhaar Card, PAN Card, Residence & Caste Certificate, Udyam Registration Certificate, Project Report (DPR), and Current Bank Account Statement.",
+      portalLabel: "JanSamarth National Credit & Business Portal",
       portalUrl: "https://www.jansamarth.in/",
-      verifiedDate: "12 Dec 2026"
+      verifiedDate: "16 Dec 2026"
     },
     {
-      keywords: ["pension", "senior", "old age", "widow", "ration card", "aadhaar", "pan", "पेंशन", "राशन"],
-      intro: "Senior citizens (60+) in Bihar qualify for Mukhyamantri Vridhjan Pension regardless of BPL status:",
-      steps: "Apply online on sspmis.bihar.gov.in or at your Block RTPS counter with Aadhaar & bank passbook for monthly DBT.",
-      documents: "Aadhaar Card, Voter ID / Age Proof, Aadhaar-linked Bank Passbook, and Passport Photo.",
+      id: "ration_pds",
+      phrases: ["ration card", "smart pds", "pds dealer", "food grain", "add member", "new ration"],
+      keywords: ["ration", "pds", "epds", "smartpds", "dealer", "grain", "wheat", "rice", "nfsa", "राशन", "कोटा"],
+      intro: "Bihar families can apply for a new Ration Card, member addition/correction, or grain entitlement checks on Bihar Smart PDS 2.0:",
+      steps: "Log in on br.smartpds.nic.in (or serviceonline.bihar.gov.in), select 'Apply for Ration Card / Correction', upload family Aadhaar & RTPS certificates, and track SDO approval.",
+      documents: "Aadhaar Cards of all family members, RTPS Residence & Income Certificate, Bank Passbook of eldest woman (Head of Family), and Family Photo.",
+      portalLabel: "Bihar Smart PDS 2.0 Portal",
+      portalUrl: "https://br.smartpds.nic.in/",
+      verifiedDate: "16 Dec 2026"
+    },
+    {
+      id: "pension_welfare",
+      phrases: ["old age pension", "widow pension", "disability pension", "senior citizen", "vridhjan pension", "social security"],
+      keywords: ["pension", "vridhjan", "senior", "widow", "vidhwa", "disability", "divyang", "viklang", "ayushman", "welfare", "sspmis", "पेंशन", "वृद्धा"],
+      intro: "Bihar senior citizens (60+), widows, and differently-abled residents receive ₹400–₹500/month via DBT under SSPMIS Bihar social security pensions:",
+      steps: "Apply online at sspmis.bihar.gov.in (or your Block RTPS counter) under MVPY / Social Security Pension, complete Aadhaar verification, and track BDO sanction.",
+      documents: "Aadhaar Card, Voter ID / Age Proof (60+ for Vridhjan), Aadhaar-seeded Bank Passbook, Disability/Death Certificate (if applicable), and Photo.",
       portalLabel: "SSPMIS Bihar Pension Portal",
       portalUrl: "https://www.sspmis.bihar.gov.in/",
-      verifiedDate: "12 Dec 2026"
+      verifiedDate: "16 Dec 2026"
+    },
+    {
+      id: "police_complaints",
+      phrases: ["file fir", "register fir", "police station", "cyber crime", "jan shikayat", "lok shikayat", "track complaint", "file complaint", "register complaint", "block office"],
+      keywords: ["complaint", "complaints", "grievance", "fir", "police", "thana", "sho", "cyber", "fraud", "112", "bdo", "lok", "shikayat", "escalate", "track", "tracking", "शिकायत", "थाना", "पुलिस"],
+      intro: "You can register police/civic grievances, file an e-complaint, or escalate delayed Block/PDS issues directly via Bihar Police & Lok Shikayat:",
+      steps: "For emergencies dial 112 (or 1930 for cyber fraud). For civic/police complaints, use our Complaint Center tab to generate a Tracking ID or file on police.bihar.gov.in / lokshikayat.bihar.gov.in.",
+      documents: "Citizen Name, 10-digit Mobile Number, District & Block/Thana name, incident date, and any RTPS/Ration/FIR reference number.",
+      portalLabel: "Bihar Police & Citizen Grievance Portal",
+      portalUrl: "https://police.bihar.gov.in/",
+      verifiedDate: "16 Dec 2026"
     }
   ]
 };
