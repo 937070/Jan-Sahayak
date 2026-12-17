@@ -2061,6 +2061,28 @@ a {
   border-color: var(--green-deep);
 }
 
+.nav-pill,
+.mq-pill,
+.bottom-nav-item {
+  text-decoration: none;
+}
+
+.portal-shell-multipage {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 14px 86px;
+}
+
+.page-container {
+  animation: fadeSlideIn 0.22s ease;
+}
+
+.ai-dedicated-page-shell {
+  height: calc(100vh - 250px);
+  min-height: 500px;
+  max-height: 760px;
+}
+
 .empty-state {
   background: #FFFFFF;
   border: 1px dashed var(--border-strong);
@@ -2071,7 +2093,8 @@ a {
 
 /* Tablet Breakpoint (>= 720px) */
 @media (min-width: 720px) {
-  .portal-shell {
+  .portal-shell,
+  .portal-shell-multipage {
     padding: 20px 22px 92px;
   }
 
@@ -2130,6 +2153,10 @@ a {
 
   .desktop-nav {
     display: flex;
+  }
+
+  .portal-shell-multipage {
+    padding: 24px 28px 42px;
   }
 
   .portal-shell {

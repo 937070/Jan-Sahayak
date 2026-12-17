@@ -1,6 +1,6 @@
 /* Jan Sahayak (जन सहायक) — Verified Civic Dataset for Bihar & Sitamarhi */
 
-window.JAN_SAHAYAK_DATA = {
+export const CIVIC_DATA = {
   lastUpdated: "12 Dec 2026",
 
   districts: {
