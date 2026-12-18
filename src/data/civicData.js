@@ -130,9 +130,11 @@ export const CIVIC_DATA = {
       icon: "🎓",
       ctaLabel: "Apply Now",
       ctaPrimary: true,
-      portalName: "National Scholarship Portal (NSP)",
-      portalUrl: "https://scholarships.gov.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "PMS Bihar (Post-Matric Scholarship)",
+      portalUrl: "https://pmsonline.bihar.gov.in",
+      secondaryPortalName: "National Scholarship Portal (NSP)",
+      secondaryPortalUrl: "https://scholarships.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Permanent resident (domicile) of Bihar",
         "Enrolled in Class 11, 12, Diploma, UG, PG or recognized technical course",
@@ -146,8 +148,8 @@ export const CIVIC_DATA = {
         "Previous exam marksheet & Bank Passbook"
       ],
       steps: [
-        "Visit scholarships.gov.in (National Scholarship Portal for Central & Bihar schemes).",
-        "Complete One-Time Registration (OTR) using Aadhaar & mobile OTP.",
+        "Visit pmsonline.bihar.gov.in (for Bihar Post-Matric) or scholarships.gov.in (for Central PM Scholarship).",
+        "Complete One-Time Registration (OTR) / Student Registration using Aadhaar & mobile OTP.",
         "Upload Residence, Income, Caste, and Bonafide certificates.",
         "Submit final form and track verification from your institute and district nodal officer."
       ]
@@ -161,9 +163,9 @@ export const CIVIC_DATA = {
       icon: "🚀",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "7 Nishchay Bihar Student Credit Card & Startup Portal",
-      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      lastVerified: "11 Dec 2026",
+      portalName: "Bihar Student Credit Card (MNSSBY)",
+      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Bihar resident who has passed Class 12 (or Class 10 for Polytechnic)",
         "Age 25 years or below at application time (30 for PG)",
@@ -191,9 +193,11 @@ export const CIVIC_DATA = {
       icon: "🌾",
       ctaLabel: "Apply Now",
       ctaPrimary: true,
-      portalName: "DBT Agriculture Bihar & PM-KISAN",
-      portalUrl: "https://dbtagriculture.bihar.gov.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "PM-KISAN Official Portal",
+      portalUrl: "https://pmkisan.gov.in",
+      secondaryPortalName: "DBT Agriculture Bihar",
+      secondaryPortalUrl: "https://dbtagriculture.bihar.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Landholding farmer family in Bihar (or sharecropper for Krishi Input schemes)",
         "Valid DBT Farmer Registration ID on dbtagriculture.bihar.gov.in",
@@ -221,9 +225,11 @@ export const CIVIC_DATA = {
       icon: "💼",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "JanSamarth National Credit & Business Loan Portal",
-      portalUrl: "https://www.jansamarth.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "Udyam Registration (Business)",
+      portalUrl: "https://udyamregistration.gov.in",
+      secondaryPortalName: "JanSamarth Loan Portal",
+      secondaryPortalUrl: "https://www.jansamarth.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Permanent resident of Bihar aged 18–50 years",
         "Minimum educational qualification: 10+2 / ITI / Polytechnic / Diploma (for Mudra/PMEGP/Udyami)",
@@ -252,8 +258,8 @@ export const CIVIC_DATA = {
       ctaLabel: "Apply Now",
       ctaPrimary: true,
       portalName: "SSPMIS Bihar Social Security Pension Portal",
-      portalUrl: "https://www.sspmis.bihar.gov.in/",
-      lastVerified: "12 Dec 2026",
+      portalUrl: "https://www.sspmis.bihar.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Mukhyamantri Vridhjan Pension: Bihar resident aged 60+ years (irrespective of BPL status)",
         "Not receiving any regular government salary or pension",
@@ -281,9 +287,9 @@ export const CIVIC_DATA = {
       icon: "🪪",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "ServicePlus / RTPS Bihar Portal",
-      portalUrl: "https://serviceonline.bihar.gov.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "RTPS Bihar (ServicePlus)",
+      portalUrl: "https://serviceonline.bihar.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Any resident of Bihar requiring official Caste, Income, Residence, EWS, or Non-Creamy Layer certificate",
         "Valid mobile number for OTP & PDF certificate download"
@@ -309,9 +315,11 @@ export const CIVIC_DATA = {
       icon: "📚",
       ctaLabel: "Apply Now",
       ctaPrimary: true,
-      portalName: "Bihar 7 Nishchay Youth & Education Portal",
-      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "Bihar 7 Nishchay Youth & Education",
+      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in",
+      secondaryPortalName: "National Scholarship Portal (NSP)",
+      secondaryPortalUrl: "https://scholarships.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Unmarried girl resident of Bihar passing 10+2 (₹25,000) or Graduation (₹50,000)",
         "Result declared by Bihar School Examination Board or recognized Bihar University"
@@ -336,9 +344,11 @@ export const CIVIC_DATA = {
       icon: "🍚",
       ctaLabel: "View Details →",
       ctaPrimary: false,
-      portalName: "Bihar Smart PDS 2.0 Ration Portal",
-      portalUrl: "https://br.smartpds.nic.in/",
-      lastVerified: "12 Dec 2026",
+      portalName: "ePDS Bihar (Ration Card)",
+      portalUrl: "https://epds.bihar.gov.in",
+      secondaryPortalName: "Bihar Lok Shikayat (Grievance)",
+      secondaryPortalUrl: "https://lokshikayat.bihar.gov.in",
+      lastVerified: "18 Dec 2026",
       eligibility: [
         "Eligible household resident of Bihar not owning four-wheeler/govt job above threshold",
         "Aadhaar seeded for all family members"
@@ -350,7 +360,7 @@ export const CIVIC_DATA = {
         "Family group photograph & signed Form-Ka"
       ],
       steps: [
-        "Visit br.smartpds.nic.in (or serviceonline.bihar.gov.in) and log in via Jan Parichay.",
+        "Visit epds.bihar.gov.in (or serviceonline.bihar.gov.in) and log in via Jan Parichay.",
         "Click 'Apply for New Ration Card' or 'Correction/Addition'.",
         "Upload family Aadhaar, RTPS certificates, and submit to SDO office."
       ]
@@ -806,11 +816,13 @@ export const CIVIC_DATA = {
       phrases: ["pm scholarship", "post matric", "post-matric", "kanya utthan", "scholarship eligibility", "sc/st scholarship", "obc scholarship"],
       keywords: ["scholarship", "scholarships", "nsp", "stipend", "tuition", "fellowship", "merit", "sc/st", "obc", "ews", "छात्रवृत्ति"],
       intro: "Yes, Bihar students may qualify for Post-Matric, Central Sector, and PM Scholarships (family income limit ₹2.5 Lakh–₹3 Lakh depending on category):",
-      steps: "Register on scholarships.gov.in (NSP), complete One-Time Registration (OTR) using Aadhaar, upload bonafide & RTPS certificates, and lock your application before the deadline.",
-      documents: "Aadhaar Card, Bihar Residence & Caste Certificate (RTPS), Income Certificate, Institute Bonafide & Fee Receipt, Previous Marksheet, and Aadhaar-seeded Bank Passbook.",
-      portalLabel: "National Scholarship Portal (NSP)",
-      portalUrl: "https://scholarships.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      steps: "Register on pmsonline.bihar.gov.in (or scholarships.gov.in for Central PM Scholarship), complete registration using Aadhaar, and upload your institute bonafide & RTPS certificates.",
+      documents: "Aadhaar Card, Residence & Caste Certificate (RTPS), Income Certificate, Fee Receipt, Bonafide & Bank Passbook.",
+      portalLabel: "PMS Bihar (Post-Matric Scholarship)",
+      portalUrl: "https://pmsonline.bihar.gov.in",
+      secondaryPortalLabel: "National Scholarship Portal (NSP)",
+      secondaryPortalUrl: "https://scholarships.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "certificates_documents",
@@ -819,20 +831,22 @@ export const CIVIC_DATA = {
       intro: "You can apply online from home for Caste, Income, Residence, EWS, and Character certificates in Bihar with a 10-working-day SLA:",
       steps: "Open serviceonline.bihar.gov.in → General Administration Dept → Select Certificate at Revenue Officer (RO) level → Choose your District, Block & Panchayat/Ward → Upload Aadhaar & submit.",
       documents: "Aadhaar Card (or Voter ID), Self-attested Declaration Form (PDF), and an active mobile number for OTP & digital certificate PDF download.",
-      portalLabel: "RTPS / ServicePlus Bihar Portal",
-      portalUrl: "https://serviceonline.bihar.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      portalLabel: "RTPS Bihar (ServicePlus)",
+      portalUrl: "https://serviceonline.bihar.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "farmers_agriculture",
       phrases: ["pm kisan", "pm-kisan", "seed subsidy", "crop insurance", "fasal bima", "diesel subsidy", "farmer registration", "dbt agriculture"],
       keywords: ["farmer", "farmers", "kisan", "pm-kisan", "seed", "seeds", "fertilizer", "urea", "crop", "insurance", "irrigation", "agriculture", "krishi", "lpc", "jamabandi", "ekyc", "e-kyc", "किसान", "खाद", "बीज", "फसल"],
       intro: "Bihar farmers can receive ₹6,000/year under PM-KISAN plus 50% Rabi/Kharif seed, diesel, and crop insurance subsidies via DBT Agriculture:",
-      steps: "Generate your 13-digit Farmer Registration ID at dbtagriculture.bihar.gov.in, apply under 'Online Application', and complete Aadhaar e-KYC at your Block Krishi Kendra or Vasudha Kendra.",
+      steps: "Check PM-KISAN status on pmkisan.gov.in and generate your 13-digit Farmer Registration ID at dbtagriculture.bihar.gov.in to apply for Bihar seed/diesel subsidies.",
       documents: "Aadhaar Card linked with mobile, Land Possession Certificate (LPC / Jamabandi), 13-digit DBT Farmer ID, and NPCI/Aadhaar-seeded Bank Passbook.",
-      portalLabel: "DBT Agriculture Bihar Portal",
-      portalUrl: "https://dbtagriculture.bihar.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      portalLabel: "PM-KISAN Official Portal",
+      portalUrl: "https://pmkisan.gov.in",
+      secondaryPortalLabel: "DBT Agriculture Bihar",
+      secondaryPortalUrl: "https://dbtagriculture.bihar.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "student_credit_card",
@@ -841,31 +855,35 @@ export const CIVIC_DATA = {
       intro: "Under Bihar Student Credit Card Yojana (7 Nishchay), Class 12 pass Bihar students can get up to ₹4 Lakh education loan at 0%–4% simple interest:",
       steps: "Register on 7nishchay-yuvaupmission.bihar.gov.in, submit course & fee details, and visit your District Registration & Counselling Center (DRCC) for original document verification.",
       documents: "Aadhaar & PAN of student/co-applicant, Class 10 & 12 Marksheets, Admission Letter, Fee Structure, Residence Certificate, and Bank Passbook.",
-      portalLabel: "Bihar 7 Nishchay Student Credit Card Portal",
-      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      portalLabel: "Bihar Student Credit Card (MNSSBY)",
+      portalUrl: "https://www.7nishchay-yuvaupmission.bihar.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "business_startups",
       phrases: ["mudra loan", "business loan", "udyog aadhaar", "udyam registration", "bihar startup", "startup policy", "pmegp loan", "udyami yojana"],
       keywords: ["business", "startup", "startups", "mudra", "udyam", "udyog", "udyami", "msme", "pmegp", "gst", "loan", "loans", "entrepreneur", "enterprise", "vyapar", "उद्यमी", "व्यापार"],
-      intro: "Bihar entrepreneurs and startups can apply for Mudra, PMEGP (up to 35% subsidy), and MSME credit-linked loans via JanSamarth & Udyam:",
+      intro: "Bihar entrepreneurs and startups can register free on Udyam Registration and apply for Mudra, PMEGP, and MSME loans via JanSamarth:",
       steps: "Complete free MSME registration on udyamregistration.gov.in, then visit jansamarth.in to check subsidy eligibility, upload your Project Report (DPR), and submit to your bank/DIC.",
       documents: "Aadhaar Card, PAN Card, Residence & Caste Certificate, Udyam Registration Certificate, Project Report (DPR), and Current Bank Account Statement.",
-      portalLabel: "JanSamarth National Credit & Business Portal",
-      portalUrl: "https://www.jansamarth.in/",
-      verifiedDate: "16 Dec 2026"
+      portalLabel: "Udyam Registration (Business)",
+      portalUrl: "https://udyamregistration.gov.in",
+      secondaryPortalLabel: "JanSamarth Loan Portal",
+      secondaryPortalUrl: "https://www.jansamarth.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "ration_pds",
       phrases: ["ration card", "smart pds", "pds dealer", "food grain", "add member", "new ration"],
       keywords: ["ration", "pds", "epds", "smartpds", "dealer", "grain", "wheat", "rice", "nfsa", "राशन", "कोटा"],
-      intro: "Bihar families can apply for a new Ration Card, member addition/correction, or grain entitlement checks on Bihar Smart PDS 2.0:",
-      steps: "Log in on br.smartpds.nic.in (or serviceonline.bihar.gov.in), select 'Apply for Ration Card / Correction', upload family Aadhaar & RTPS certificates, and track SDO approval.",
+      intro: "Bihar families can check Ration Card details, member additions, and food grain entitlements via ePDS Bihar:",
+      steps: "Open epds.bihar.gov.in for Ration Card & RCMS checks, or file PDS dealer complaints on lokshikayat.bihar.gov.in (Toll-Free: 1967).",
       documents: "Aadhaar Cards of all family members, RTPS Residence & Income Certificate, Bank Passbook of eldest woman (Head of Family), and Family Photo.",
-      portalLabel: "Bihar Smart PDS 2.0 Portal",
-      portalUrl: "https://br.smartpds.nic.in/",
-      verifiedDate: "16 Dec 2026"
+      portalLabel: "ePDS Bihar (Ration Card)",
+      portalUrl: "https://epds.bihar.gov.in",
+      secondaryPortalLabel: "Bihar Lok Shikayat (Grievance)",
+      secondaryPortalUrl: "https://lokshikayat.bihar.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "pension_welfare",
@@ -875,19 +893,21 @@ export const CIVIC_DATA = {
       steps: "Apply online at sspmis.bihar.gov.in (or your Block RTPS counter) under MVPY / Social Security Pension, complete Aadhaar verification, and track BDO sanction.",
       documents: "Aadhaar Card, Voter ID / Age Proof (60+ for Vridhjan), Aadhaar-seeded Bank Passbook, Disability/Death Certificate (if applicable), and Photo.",
       portalLabel: "SSPMIS Bihar Pension Portal",
-      portalUrl: "https://www.sspmis.bihar.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      portalUrl: "https://www.sspmis.bihar.gov.in",
+      verifiedDate: "18 Dec 2026"
     },
     {
       id: "police_complaints",
       phrases: ["file fir", "register fir", "police station", "cyber crime", "jan shikayat", "lok shikayat", "track complaint", "file complaint", "register complaint", "block office"],
       keywords: ["complaint", "complaints", "grievance", "fir", "police", "thana", "sho", "cyber", "fraud", "112", "bdo", "lok", "shikayat", "escalate", "track", "tracking", "शिकायत", "थाना", "पुलिस"],
-      intro: "You can register police/civic grievances, file an e-complaint, or escalate delayed Block/PDS issues directly via Bihar Police & Lok Shikayat:",
-      steps: "For emergencies dial 112 (or 1930 for cyber fraud). For civic/police complaints, use our Complaint Center tab to generate a Tracking ID or file on police.bihar.gov.in / lokshikayat.bihar.gov.in.",
-      documents: "Citizen Name, 10-digit Mobile Number, District & Block/Thana name, incident date, and any RTPS/Ration/FIR reference number.",
-      portalLabel: "Bihar Police & Citizen Grievance Portal",
-      portalUrl: "https://police.bihar.gov.in/",
-      verifiedDate: "16 Dec 2026"
+      intro: "You can file Police / Cyber Fraud reports or escalate delayed Block, Ration, and government service issues on official portals:",
+      steps: "For emergencies dial 112 (1930 for cyber fraud) or open police.bihar.gov.in / cybercrime.gov.in. For Block, RTPS, or civic complaints, file on lokshikayat.bihar.gov.in or pgportal.gov.in.",
+      documents: "Aadhaar / Photo ID, 10-digit Mobile Number, District & Block/Thana name, incident details, and any RTPS/Ration/Transaction reference.",
+      portalLabel: "Bihar Police Official Portal",
+      portalUrl: "https://police.bihar.gov.in",
+      secondaryPortalLabel: "National Cyber Crime Portal",
+      secondaryPortalUrl: "https://cybercrime.gov.in",
+      verifiedDate: "18 Dec 2026"
     }
   ]
 };

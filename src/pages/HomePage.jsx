@@ -56,6 +56,7 @@ export default function HomePage() {
   }, []);
 
   const currentFeatured = CIVIC_DATA.featuredBanners[featuredIndex];
+  const featuredScheme = CIVIC_DATA.schemes.find((s) => s.id === currentFeatured.schemeId);
   const districtNames = Object.keys(CIVIC_DATA.districts);
 
   const q = searchQuery.trim().toLowerCase();
@@ -325,13 +326,26 @@ export default function HomePage() {
             <span className="featured-badge">{currentFeatured.badge}</span>
             <h2>{currentFeatured.title}</h2>
             <p>{currentFeatured.subtitle}</p>
-            <Link
-              to={`/services/${currentFeatured.schemeId}`}
-              className="featured-cta"
-              style={{ textDecoration: "none" }}
-            >
-              {currentFeatured.ctaText}
-            </Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
+              <Link
+                to={`/services/${currentFeatured.schemeId}`}
+                className="featured-cta"
+                style={{ textDecoration: "none" }}
+              >
+                {currentFeatured.ctaText}
+              </Link>
+              {featuredScheme && featuredScheme.portalUrl && (
+                <a
+                  href={featuredScheme.portalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-pill"
+                  style={{ textDecoration: "none", background: "rgba(255,255,255,0.9)" }}
+                >
+                  Official Portal ↗
+                </a>
+              )}
+            </div>
           </div>
           <div className="featured-art" aria-hidden="true">
             {currentFeatured.icon}
@@ -555,10 +569,9 @@ export default function HomePage() {
                   href={s.portalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="scheme-verified-mini"
-                  style={{ textDecoration: "none" }}
+                  className="scheme-portal-pill"
                 >
-                  ✓ Official Portal ↗
+                  Official Portal ↗
                 </a>
                 <Link
                   to={`/services/${s.id}`}

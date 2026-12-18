@@ -167,6 +167,17 @@ export default function ServiceDetailPage() {
           >
             Visit {scheme.portalName} ↗
           </a>
+          {scheme.secondaryPortalUrl && (
+            <a
+              href={scheme.secondaryPortalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline-pill"
+              style={{ textDecoration: "none" }}
+            >
+              Open {scheme.secondaryPortalName} ↗
+            </a>
+          )}
           <button
             className="btn-outline-pill"
             type="button"

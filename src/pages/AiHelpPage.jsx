@@ -120,8 +120,18 @@ export default function AiHelpPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View Official Portal → ↗
+                      View {d.portalLabel} → ↗
                     </a>
+                    {d.secondaryPortalUrl && (
+                      <a
+                        className="bot-portal-link"
+                        href={d.secondaryPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Open {d.secondaryPortalLabel} → ↗
+                      </a>
+                    )}
                   </div>
                 </div>
               );

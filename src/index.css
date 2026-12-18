@@ -2283,6 +2283,50 @@ a {
   color: var(--green-deep);
 }
 
+.scheme-portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  background: var(--green-soft);
+  border: 1px solid #C2E0CE;
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+  position: relative;
+  z-index: 2;
+  transition: background 0.15s, color 0.15s;
+}
+
+.scheme-portal-pill:hover {
+  background: var(--green-deep);
+  color: #FFFFFF;
+  border-color: var(--green-deep);
+}
+
+.emblem-badge,
+.nav-icon,
+.qa-icon,
+.featured-art,
+.scheme-icon-box,
+.ai-avatar-ring,
+.chat-bot-badge,
+.guide-cat-icon,
+.sparkle-pin {
+  pointer-events: none;
+}
+
+.scheme-card-actions a,
+.featured-cta,
+.bot-portal-link,
+.guide-portal-buttons a,
+.helpline-chip {
+  position: relative;
+  z-index: 2;
+}
+
 .empty-state {
   background: #FFFFFF;
   border: 1px dashed var(--border-strong);

@@ -119,10 +119,9 @@ export default function ServicesPage() {
                   href={s.portalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="scheme-verified-mini"
-                  style={{ textDecoration: "none" }}
+                  className="scheme-portal-pill"
                 >
-                  ✓ Official Portal ↗
+                  Official Portal ↗
                 </a>
                 <Link
                   to={`/services/${s.id}`}
