@@ -360,58 +360,168 @@ export const CIVIC_DATA = {
   complaintCategories: [
     {
       id: "police",
-      title: "Police",
+      title: "Police / Law & Order / Cyber Fraud",
       subtitle: "Law & Order, FIR delay, Cyber fraud, Women safety",
       icon: "🚔",
-      department: "District Police / SP Office & Local Thana (SHO)",
-      portalName: "Bihar Police Citizen Portal & Dial 112",
+      department: "Bihar Police / District SP Office & Local Thana (SHO)",
+      portalName: "Bihar Police Citizen Portal",
       portalUrl: "https://police.bihar.gov.in/",
+      secondaryPortalName: "National Cyber Crime Portal",
+      secondaryPortalUrl: "https://cybercrime.gov.in/",
+      trackingUrl: "https://cybercrime.gov.in/",
       slaDays: "24 hrs – 7 days",
-      escalationOfficer: "Superintendent of Police (SP), Sitamarhi / IG Tirhut Range"
+      helplines: [
+        { label: "Emergency Police / Dial 112", number: "112" },
+        { label: "Cyber Fraud Helpline", number: "1930" },
+        { label: "Women Helpline", number: "181" }
+      ],
+      steps: [
+        "Open Bihar Police Portal (police.bihar.gov.in) or National Cyber Crime Portal (cybercrime.gov.in) for online financial/cyber fraud.",
+        "Register or sign in using your active 10-digit mobile number and OTP verification.",
+        "Select your District, Local Thana (Police Station), describe the incident clearly, and upload screenshots, transaction IDs, or supporting proof.",
+        "Submit and save your Acknowledgement / Complaint Reference ID to track action status on the portal."
+      ],
+      documentsRequired: [
+        "Aadhaar Card or Government Photo ID",
+        "10-digit mobile number for OTP & SMS updates",
+        "Incident date, time, location & Thana name",
+        "Transaction ID / UTR, screenshots, or written complaint copy (for cyber fraud or FIR)"
+      ],
+      escalationOfficer: "Superintendent of Police (SP) / IG Tirhut Range",
+      escalationNote:
+        "If local Thana (SHO) does not register an FIR or take action within the SLA, meet the Superintendent of Police (SP) during Jan Sunwai or submit a formal grievance on Bihar Lok Shikayat (lokshikayat.bihar.gov.in).",
+      lastVerified: "18 Dec 2026"
     },
     {
       id: "agriculture",
       title: "Agriculture / Seed Shop",
       subtitle: "Fake seeds, fertilizer overpricing, Krishi subsidy issue",
       icon: "🌱",
-      department: "District Agriculture Office (DAO) & Block Krishi Kendra",
-      portalName: "DBT Agriculture Bihar Grievance Cell",
+      department: "Department of Agriculture, Bihar & District Agriculture Office (DAO)",
+      portalName: "DBT Agriculture Bihar Portal",
       portalUrl: "https://dbtagriculture.bihar.gov.in/",
+      secondaryPortalName: "Bihar Public Grievance Redressal",
+      secondaryPortalUrl: "https://lokshikayat.bihar.gov.in/",
+      trackingUrl: "https://lokshikayat.bihar.gov.in/",
       slaDays: "7 working days",
-      escalationOfficer: "District Agriculture Officer (DAO), Dumra, Sitamarhi"
+      helplines: [
+        { label: "Kisan Call Center", number: "1800-180-1551" },
+        { label: "Bihar Lok Shikayat", number: "1800-345-6284" }
+      ],
+      steps: [
+        "Open DBT Agriculture Bihar (dbtagriculture.bihar.gov.in) or Bihar Public Grievance Redressal (lokshikayat.bihar.gov.in).",
+        "Sign in with your 13-digit DBT Farmer Registration ID or mobile OTP.",
+        "Enter shop/dealer name, Panchayat/Block, issue details (overpricing, fake seeds, or pending subsidy), and upload bill/photo evidence.",
+        "Note down your Grievance / Application Reference ID to track inspection & resolution status."
+      ],
+      documentsRequired: [
+        "13-digit Bihar DBT Farmer Registration Number",
+        "Aadhaar Card & active mobile number",
+        "Seed/Fertilizer purchase bill, batch packet photo, or shop license name",
+        "Bank passbook / LPC details (if complaining about subsidy DBT delay)"
+      ],
+      escalationOfficer: "District Agriculture Officer (DAO) / Sub-Divisional Lok Shikayat Officer",
+      escalationNote:
+        "If your seed/subsidy complaint is unresolved after 7 working days, escalate with your bill and reference number to the District Agriculture Officer (DAO) or file a first appeal on lokshikayat.bihar.gov.in.",
+      lastVerified: "18 Dec 2026"
     },
     {
       id: "block",
-      title: "Block Office",
+      title: "Block Office / RTPS / Land Mutation",
       subtitle: "BDO / CO delay, RTPS certificate pending, Land mutation",
       icon: "🏛️",
-      department: "Block Development Officer (BDO) / Circle Officer (CO)",
-      portalName: "Bihar Lok Shikayat Nivaran (Public Grievance)",
+      department: "Block Development Officer (BDO) / Circle Officer (CO) & General Admin",
+      portalName: "Bihar Lok Shikayat Nivaran Portal",
       portalUrl: "https://lokshikayat.bihar.gov.in/",
+      secondaryPortalName: "RTPS / ServicePlus Bihar",
+      secondaryPortalUrl: "https://serviceonline.bihar.gov.in/",
+      trackingUrl: "https://lokshikayat.bihar.gov.in/",
       slaDays: "15 working days",
-      escalationOfficer: "Sub-Divisional Public Grievance Redressal Officer (SDPGRO)"
+      helplines: [
+        { label: "Bihar Lok Shikayat Toll-Free", number: "1800-345-6284" }
+      ],
+      steps: [
+        "First check your RTPS application status on serviceonline.bihar.gov.in using your Application Reference Number.",
+        "If the 10-working-day SLA has passed, open Bihar Lok Shikayat (lokshikayat.bihar.gov.in) and log in via mobile OTP.",
+        "Select your District & Block Office (BDO/CO), mention your RTPS/Mutation application number, and upload the acknowledgement slip.",
+        "Save the Lok Shikayat Complaint ID for scheduled hearing date and status tracking."
+      ],
+      documentsRequired: [
+        "RTPS Acknowledgement Slip / Application Number (e.g., BRCCO/2026/...)",
+        "Aadhaar Card & active mobile number",
+        "Land Jamabandi / Khata-Khesra receipt (for Circle Officer / mutation delays)",
+        "Copy of earlier application or fee receipt"
+      ],
+      escalationOfficer: "Sub-Divisional Public Grievance Redressal Officer (SDPGRO) / District Magistrate",
+      escalationNote:
+        "Under the Bihar Right to Public Grievance Redressal Act, if the BDO/CO does not resolve your grievance within SLA, file a 1st Appeal before the Appellate Authority / District Magistrate via lokshikayat.bihar.gov.in.",
+      lastVerified: "18 Dec 2026"
     },
     {
       id: "ration",
-      title: "Ration / Public Distribution",
+      title: "Ration / Public Distribution (PDS)",
       subtitle: "PDS dealer less weight, denial of grain, Ration card hold",
       icon: "🧺",
-      department: "District Supply Officer (DSO) & Food & Consumer Dept",
-      portalName: "Bihar Lok Shikayat & Smart PDS Grievance",
-      portalUrl: "https://lokshikayat.bihar.gov.in/",
+      department: "Food & Consumer Protection Dept & District Supply Officer (DSO)",
+      portalName: "ePDS Bihar Portal",
+      portalUrl: "https://epds.bihar.gov.in/",
+      secondaryPortalName: "Bihar Lok Shikayat Portal",
+      secondaryPortalUrl: "https://lokshikayat.bihar.gov.in/",
+      trackingUrl: "https://lokshikayat.bihar.gov.in/",
       slaDays: "7–10 working days",
-      escalationOfficer: "District Supply Officer (DSO), Collectorate Sitamarhi"
+      helplines: [
+        { label: "PDS Food Helpline (Toll-Free)", number: "1967" },
+        { label: "Bihar Lok Shikayat", number: "1800-345-6284" }
+      ],
+      steps: [
+        "Call Toll-Free 1967 or open ePDS Bihar (epds.bihar.gov.in) / Bihar Lok Shikayat (lokshikayat.bihar.gov.in).",
+        "Register with your mobile number and select 'Food & Consumer Protection Department'.",
+        "Enter your Ration Card Number, PDS Dealer Name/Shop ID, Block, and issue (short weight, denial of ration, or card pending).",
+        "Submit and keep your Complaint ID safe to track District Supply Officer (DSO) inspection."
+      ],
+      documentsRequired: [
+        "Ration Card Number (NFSA / PHH / AAY)",
+        "Aadhaar Card of Head of Family & active mobile number",
+        "PDS Dealer Name / Shop License Number & Block",
+        "PoS machine receipt or photo/video proof (if short-weighed or overcharged)"
+      ],
+      escalationOfficer: "District Supply Officer (DSO) / Sub-Divisional Officer (SDO)",
+      escalationNote:
+        "If the Block Supply Inspector does not act within 10 days, escalate directly to the District Supply Officer (DSO) at the Collectorate or lodge an appeal on lokshikayat.bihar.gov.in.",
+      lastVerified: "18 Dec 2026"
     },
     {
       id: "banking",
       title: "Banking / Other Government Service",
-      subtitle: "DBT failure, PM-KISAN/Scholarship hold, Pension issue",
+      subtitle: "DBT failure, unauthorized charges, Scholarship/Pension hold",
       icon: "🏦",
-      department: "Lead District Manager (LDM) & Social Welfare Dept",
-      portalName: "CPGRAMS / Bihar Jan Samadhan",
-      portalUrl: "https://pgportal.gov.in/",
-      slaDays: "15 working days",
-      escalationOfficer: "District Magistrate (DM) Public Grievance Cell, Sitamarhi"
+      department: "Reserve Bank of India (CMS) / Lead District Manager & CPGRAMS",
+      portalName: "RBI Complaint Management System (CMS)",
+      portalUrl: "https://cms.rbi.org.in/",
+      secondaryPortalName: "CPGRAMS Central Grievance Portal",
+      secondaryPortalUrl: "https://pgportal.gov.in/",
+      trackingUrl: "https://cms.rbi.org.in/",
+      slaDays: "15–30 working days",
+      helplines: [
+        { label: "RBI Ombudsman Helpline", number: "14448" },
+        { label: "National Consumer Helpline", number: "1915" }
+      ],
+      steps: [
+        "First file a written complaint with your bank branch (or check DBT status). If unresolved for 30 days or urgent, open RBI CMS (cms.rbi.org.in) or CPGRAMS (pgportal.gov.in) for central scheme DBT.",
+        "Log in using mobile OTP / CAPTCHA and select 'File a Complaint'.",
+        "Choose your Bank / Government Ministry, enter account/transaction details, and upload bank passbook or DBT failure screenshot.",
+        "Save the Complaint Tracking Number generated by RBI CMS or CPGRAMS to monitor resolution."
+      ],
+      documentsRequired: [
+        "Bank Passbook / Account Number & IFSC Code",
+        "Aadhaar-NPCI seeding status or DBT Transaction Reference",
+        "Copy/screenshot of earlier complaint filed with Bank / Department",
+        "Active mobile number & email ID for official updates"
+      ],
+      escalationOfficer: "RBI Banking Ombudsman / District Magistrate (DM) Public Grievance Cell",
+      escalationNote:
+        "For banking disputes unresolved after 30 days, RBI Integrated Ombudsman (cms.rbi.org.in / 14448) provides free escalation. For central DBT/pension issues, escalate via CPGRAMS (pgportal.gov.in).",
+      lastVerified: "18 Dec 2026"
     }
   ],
 

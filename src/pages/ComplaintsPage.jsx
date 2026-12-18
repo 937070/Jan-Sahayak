@@ -2,170 +2,14 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { CIVIC_DATA } from "../data/civicData";
 import { useApp } from "../context/AppContext";
-import { insertRecord, trackComplaint } from "../lib/supabase";
 
 export default function ComplaintsPage() {
-  const { district, complaints, setComplaints } = useApp();
-
+  const { district } = useApp();
   const [selectedCat, setSelectedCat] = useState(CIVIC_DATA.complaintCategories[0]);
-  const [step, setStep] = useState(1);
-  const [trackerMode, setTrackerMode] = useState(false);
-
-  // Complaint Form State
-  const blocks = (CIVIC_DATA.districts[district] || CIVIC_DATA.districts.Sitamarhi).blocks;
-  const [cmpName, setCmpName] = useState("");
-  const [cmpPhone, setCmpPhone] = useState("");
-  const [cmpBlock, setCmpBlock] = useState(blocks[0]);
-  const [cmpRef, setCmpRef] = useState("");
-  const [cmpSummary, setCmpSummary] = useState("");
-  const [cmpSubmitting, setCmpSubmitting] = useState(false);
-  const [cmpError, setCmpError] = useState("");
-
-  // Tracker State
-  const [trackInput, setTrackInput] = useState(complaints[0]?.id || "");
-  const [trackedTicket, setTrackedTicket] = useState(complaints[0] || null);
-  const [trackSearching, setTrackSearching] = useState(false);
-  const [trackNotFound, setTrackNotFound] = useState("");
-
-  // Escalation Modal State
+  const [activeStep, setActiveStep] = useState(2);
   const [escalateOpen, setEscalateOpen] = useState(false);
-  const [escName, setEscName] = useState("");
-  const [escMobile, setEscMobile] = useState("");
-  const [escTracking, setEscTracking] = useState(complaints[0]?.id || "");
-  const [escReason, setEscReason] = useState("");
-  const [escSaving, setEscSaving] = useState(false);
-  const [escResult, setEscResult] = useState(null);
 
-  async function handleComplaintSubmit(e) {
-    e.preventDefault();
-    setCmpSubmitting(true);
-    setCmpError("");
-
-    const code = district.slice(0, 3).toUpperCase();
-    const randomNum = Math.floor(10000 + Math.random() * 89999);
-    const newId = `BIH-${code}-2026-${randomNum}`;
-    const activeBlock = blocks.includes(cmpBlock) ? cmpBlock : blocks[0];
-    const stepsPayload = [
-      { label: "Complaint Registered via Jan Sahayak", time: "Just now" },
-      { label: `Assigned to ${selectedCat.department}`, time: "Automated Routing" },
-      { label: `Expected SLA: ${selectedCat.slaDays}`, time: "Pending officer review" }
-    ];
-
-    try {
-      await insertRecord("complaints", {
-        tracking_id: newId,
-        category: selectedCat.title,
-        department: `${selectedCat.department} (${district})`,
-        district,
-        block: `${activeBlock}, ${district}`,
-        citizen_name: cmpName.trim(),
-        mobile: cmpPhone.trim(),
-        reference_no: cmpRef.trim() || null,
-        summary: cmpSummary.trim(),
-        status: "Registered — Routed to Nodal Officer",
-        sla_days: selectedCat.slaDays,
-        steps: stepsPayload
-      });
-
-      const newTicket = {
-        id: newId,
-        category: selectedCat.title,
-        department: `${selectedCat.department} (${district})`,
-        citizenName: cmpName.trim(),
-        block: `${activeBlock}, ${district}`,
-        summary: cmpSummary.trim(),
-        status: "Registered — Saved in Backend",
-        submittedOn: new Date().toLocaleDateString("en-IN", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        }),
-        steps: stepsPayload
-      };
-
-      setComplaints((prev) => [newTicket, ...prev]);
-      setTrackedTicket(newTicket);
-      setTrackInput(newId);
-      setEscTracking(newId);
-      setTrackerMode(true);
-      setStep(4);
-      setCmpName("");
-      setCmpPhone("");
-      setCmpRef("");
-      setCmpSummary("");
-    } catch (err) {
-      setCmpError(`Submission failed: ${err.message}`);
-    } finally {
-      setCmpSubmitting(false);
-    }
-  }
-
-  async function performLookup(trackingId) {
-    const cleaned = trackingId.trim().toUpperCase();
-    if (!cleaned) return;
-    setTrackSearching(true);
-    setTrackNotFound("");
-
-    try {
-      const remote = await trackComplaint(cleaned);
-      if (remote) {
-        setTrackedTicket({
-          id: remote.tracking_id,
-          category: remote.category,
-          department: remote.department,
-          block: remote.block,
-          summary: remote.summary,
-          status: remote.status,
-          submittedOn: new Date(remote.created_at).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-          }),
-          steps: Array.isArray(remote.steps) ? remote.steps : []
-        });
-        setTrackSearching(false);
-        return;
-      }
-    } catch (_) {}
-
-    const local = complaints.find((c) => c.id.toUpperCase() === cleaned);
-    if (local) {
-      setTrackedTicket(local);
-    } else {
-      setTrackedTicket(null);
-      setTrackNotFound(cleaned);
-    }
-    setTrackSearching(false);
-  }
-
-  async function handleEscalationSubmit(e) {
-    e.preventDefault();
-    setEscSaving(true);
-    setEscResult(null);
-
-    try {
-      await insertRecord("complaint_escalations", {
-        tracking_id: escTracking.trim() || null,
-        category: selectedCat.title,
-        district,
-        appellate_officer: selectedCat.escalationOfficer,
-        citizen_name: escName.trim(),
-        mobile: escMobile.trim(),
-        reason: escReason.trim()
-      });
-      setEscResult({
-        ok: true,
-        msg: `✓ Escalation saved in Supabase and flagged for ${selectedCat.escalationOfficer} (${district}).`
-      });
-      setEscName("");
-      setEscMobile("");
-      setEscReason("");
-    } catch (err) {
-      setEscResult({ ok: false, msg: `Failed to log escalation: ${err.message}` });
-    } finally {
-      setEscSaving(false);
-    }
-  }
+  const districtInfo = CIVIC_DATA.districts[district] || CIVIC_DATA.districts.Sitamarhi;
 
   const stepItems = [
     { num: 1, label: "Choose Issue" },
@@ -183,39 +27,40 @@ export default function ComplaintsPage() {
           </Link>
           <div>
             <h1>Complaint Center</h1>
-            <p>Register civic grievances, route to the right department, and track resolution status</p>
+            <p>Official step-by-step complaint guidance &amp; verified government portals for {district}</p>
           </div>
         </div>
-        <button
+        <a
+          href={selectedCat.trackingUrl || selectedCat.portalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="btn-outline-light"
-          type="button"
-          onClick={() => {
-            const next = !trackerMode;
-            setTrackerMode(next);
-            setStep(next ? 4 : 2);
-          }}
+          style={{ textDecoration: "none" }}
+          onClick={() => setActiveStep(4)}
         >
-          {trackerMode ? "+ Register New Complaint" : "Track Existing ID"}
-        </button>
+          Track Status on Official Portal ↗
+        </a>
       </div>
 
-      {/* 4-Step Progress Tracker */}
+      {/* 4-Step Visual Complaint Process Bar */}
       <div className="stepper-card">
         <div className="stepper-label-row">
           <strong>Complaint Process</strong>
-          <span className="step-status-pill">Step {step} of 4</span>
+          <span className="step-status-pill">Step {activeStep} of 4</span>
         </div>
         <div className="stepper-track">
           {stepItems.map((item, idx) => (
             <React.Fragment key={item.num}>
-              <div
-                className={`step-item ${step === item.num ? "active" : ""} ${
-                  step > item.num ? "completed" : ""
+              <button
+                type="button"
+                className={`step-item step-item-btn ${activeStep === item.num ? "active" : ""} ${
+                  activeStep > item.num ? "completed" : ""
                 }`}
+                onClick={() => setActiveStep(item.num)}
               >
                 <div className="step-circle">{item.num}</div>
                 <span>{item.label}</span>
-              </div>
+              </button>
               {idx < stepItems.length - 1 && <div className="step-line" />}
             </React.Fragment>
           ))}
@@ -223,7 +68,7 @@ export default function ComplaintsPage() {
       </div>
 
       <div className="complaints-layout">
-        {/* Left Column: Category Selector */}
+        {/* Left Column: Issue Category Selector */}
         <div className="complaint-categories-panel">
           <h3>Select Issue Category</h3>
           <div className="category-list">
@@ -234,8 +79,7 @@ export default function ComplaintsPage() {
                 className={`category-row-btn ${selectedCat.id === cat.id ? "selected" : ""}`}
                 onClick={() => {
                   setSelectedCat(cat);
-                  setTrackerMode(false);
-                  setStep(2);
+                  setActiveStep(2);
                 }}
               >
                 <div className="cat-row-left">
@@ -264,269 +108,137 @@ export default function ComplaintsPage() {
                 alignItems: "center",
                 textDecoration: "none"
               }}
+              onClick={() => setActiveStep(3)}
             >
-              Go to {selectedCat.title} Portal →
+              Go to Official Portal →
             </a>
             <button
               className="escalate-link-btn"
               type="button"
               onClick={() => setEscalateOpen(true)}
             >
-              Or Escalate Complaint (DM / Lok Shikayat)
+              What if not resolved? (Escalation Guide)
             </button>
           </div>
         </div>
 
-        {/* Right Column: Form or Tracker */}
-        <div className="complaint-workspace-panel">
-          {trackerMode ? (
-            <div>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "8px",
-                  flexWrap: "wrap",
-                  marginBottom: "12px"
-                }}
+        {/* Right Column: Official Complaint Guide & Portal Card */}
+        <section className="complaint-workspace-panel guide-portal-card" aria-live="polite">
+          {/* 1. Department & Category Header */}
+          <div className="guide-header-block">
+            <div className="guide-title-row">
+              <div className="guide-cat-icon" aria-hidden="true">
+                {selectedCat.icon}
+              </div>
+              <div>
+                <div className="guide-badges-row">
+                  <span className="office-badge">Official Guidance • {district}, Bihar</span>
+                  <span className="sla-badge">⏱ Est. Resolution: {selectedCat.slaDays}</span>
+                </div>
+                <h2 className="guide-cat-title">{selectedCat.title}</h2>
+                <p className="guide-dept-line">
+                  <strong>Responsible Department:</strong> {selectedCat.department}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 2. How to File a Complaint (Step-by-Step Process) */}
+          <div className="guide-section">
+            <h3>How to File a Complaint (Step-by-Step)</h3>
+            <ol className="guide-steps-list">
+              {selectedCat.steps.map((stepText, idx) => (
+                <li key={idx}>
+                  <span className="guide-step-num">{idx + 1}</span>
+                  <span>{stepText}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* 3. Documents / Details Required */}
+          <div className="guide-section">
+            <h3>Documents &amp; Details Required</h3>
+            <ul className="guide-checklist">
+              {selectedCat.documentsRequired.map((doc) => (
+                <li key={doc}>✓ {doc}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* 4. Official Portal Links & Emergency Helplines */}
+          <div className="guide-section">
+            <h3>Official Portal Links &amp; Helplines</h3>
+            <div className="guide-portal-buttons">
+              <a
+                href={selectedCat.portalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-pill"
+                style={{ textDecoration: "none" }}
+                onClick={() => setActiveStep(3)}
               >
-                <h3 style={{ margin: 0 }}>Track Grievance Status</h3>
-                <button
-                  className="text-link-btn"
-                  type="button"
-                  onClick={() => {
-                    setTrackerMode(false);
-                    setStep(2);
-                  }}
+                Go to {selectedCat.portalName} →
+              </a>
+              {selectedCat.secondaryPortalUrl && (
+                <a
+                  href={selectedCat.secondaryPortalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-outline-pill"
+                  style={{ textDecoration: "none" }}
+                  onClick={() => setActiveStep(3)}
                 >
-                  + Register New Complaint
-                </button>
-              </div>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  performLookup(trackInput);
-                }}
-                style={{ display: "flex", gap: "8px", marginBottom: "14px" }}
-              >
-                <input
-                  type="text"
-                  value={trackInput}
-                  onChange={(e) => setTrackInput(e.target.value)}
-                  placeholder="Enter Tracking ID (e.g. BIH-STM-2026-41082)"
-                  style={{
-                    flex: 1,
-                    border: "1px solid var(--border-strong)",
-                    borderRadius: "10px",
-                    padding: "8px 12px"
-                  }}
-                />
-                <button className="btn-primary-pill" type="submit">
-                  Track
-                </button>
-              </form>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "12px" }}>
-                <span style={{ fontSize: "0.76rem", color: "var(--text-muted)" }}>
-                  Quick lookup:
-                </span>
-                {complaints.slice(0, 3).map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className="prompt-chip"
-                    onClick={() => {
-                      setTrackInput(c.id);
-                      performLookup(c.id);
-                    }}
-                  >
-                    {c.id}
-                  </button>
-                ))}
-              </div>
-
-              {trackSearching && (
-                <div className="empty-state">
-                  <p>Checking live status for <strong>{trackInput}</strong>...</p>
-                </div>
-              )}
-
-              {!trackSearching && trackNotFound && (
-                <div className="empty-state">
-                  <p>
-                    No record found for <strong>{trackNotFound}</strong>. Try one of the sample IDs
-                    above or register a new complaint.
-                  </p>
-                </div>
-              )}
-
-              {!trackSearching && trackedTicket && (
-                <div className="tracking-ticket-card">
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      flexWrap: "wrap",
-                      gap: "6px"
-                    }}
-                  >
-                    <strong>
-                      {trackedTicket.category} • {trackedTicket.block}
-                    </strong>
-                    <span className="step-status-pill">{trackedTicket.status}</span>
-                  </div>
-                  <div className="tracking-id-box">
-                    <span>Tracking ID: {trackedTicket.id}</span>
-                    <span style={{ fontSize: "0.75rem", fontFamily: "var(--font-sans)" }}>
-                      Filed: {trackedTicket.submittedOn}
-                    </span>
-                  </div>
-                  <p style={{ margin: "6px 0", fontSize: "0.84rem" }}>
-                    <strong>Department:</strong> {trackedTicket.department}
-                  </p>
-                  <p style={{ margin: "4px 0", fontSize: "0.84rem", color: "var(--text-secondary)" }}>
-                    <strong>Issue:</strong> {trackedTicket.summary}
-                  </p>
-                  <ul className="timeline-list">
-                    {trackedTicket.steps.map((st, idx) => (
-                      <li key={idx}>
-                        <strong>{st.label}</strong>
-                        <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
-                          {st.time}
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  Open {selectedCat.secondaryPortalName} ↗
+                </a>
               )}
             </div>
-          ) : (
-            <div>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  gap: "10px",
-                  marginBottom: "12px"
-                }}
-              >
-                <div>
-                  <span className="office-badge">
-                    {selectedCat.icon} {selectedCat.title} • SLA: {selectedCat.slaDays}
-                  </span>
-                  <h3 style={{ margin: "4px 0 2px" }}>
-                    Submit Grievance to {district} Department
-                  </h3>
-                  <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--text-secondary)" }}>
-                    <strong>Routed Department:</strong> {selectedCat.department}
-                  </p>
-                </div>
-              </div>
 
-              <form className="form-grid" onSubmit={handleComplaintSubmit}>
-                <div className="form-field">
-                  <label htmlFor="cmpName">Citizen Full Name *</label>
-                  <input
-                    id="cmpName"
-                    type="text"
-                    required
-                    value={cmpName}
-                    onFocus={() => setStep(3)}
-                    onChange={(e) => setCmpName(e.target.value)}
-                    placeholder="e.g. Ramesh Kumar"
-                  />
-                </div>
-                <div className="form-field">
-                  <label htmlFor="cmpPhone">Mobile Number *</label>
-                  <input
-                    id="cmpPhone"
-                    type="tel"
-                    required
-                    pattern="[0-9]{10}"
-                    maxLength={10}
-                    value={cmpPhone}
-                    onFocus={() => setStep(3)}
-                    onChange={(e) => setCmpPhone(e.target.value)}
-                    placeholder="10-digit mobile number"
-                  />
-                </div>
-                <div className="form-field">
-                  <label htmlFor="cmpBlock">Block / Urban Area ({district})</label>
-                  <select
-                    id="cmpBlock"
-                    value={blocks.includes(cmpBlock) ? cmpBlock : blocks[0]}
-                    onChange={(e) => setCmpBlock(e.target.value)}
-                  >
-                    {blocks.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="form-field">
-                  <label htmlFor="cmpRef">Application / Ration / Case No. (Optional)</label>
-                  <input
-                    id="cmpRef"
-                    type="text"
-                    value={cmpRef}
-                    onChange={(e) => setCmpRef(e.target.value)}
-                    placeholder="e.g. BRCCO/2026/12345"
-                  />
-                </div>
-                <div className="form-field full-span">
-                  <label htmlFor="cmpSummary">Describe Your Issue *</label>
-                  <textarea
-                    id="cmpSummary"
-                    rows="3"
-                    required
-                    value={cmpSummary}
-                    onFocus={() => setStep(3)}
-                    onChange={(e) => setCmpSummary(e.target.value)}
-                    placeholder="Explain the issue, date, and office/shop details clearly..."
-                  />
-                </div>
-                <div
-                  className="form-field full-span"
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "10px"
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "0.76rem",
-                      color: cmpError ? "var(--danger-text)" : "var(--text-muted)"
-                    }}
-                  >
-                    {cmpError || "✓ Saves to Supabase & generates instant Tracking ID"}
-                  </span>
-                  <button type="submit" className="btn-primary-pill" disabled={cmpSubmitting}>
-                    {cmpSubmitting ? "Submitting..." : "Submit Complaint & Generate ID"}
-                  </button>
-                </div>
-              </form>
+            <div className="helpline-chips-grid">
+              {selectedCat.helplines.map((h) => (
+                <a key={h.number} href={`tel:${h.number}`} className="helpline-chip">
+                  <span>📞 {h.label}:</span>
+                  <strong>{h.number}</strong>
+                </a>
+              ))}
+              <a href={`tel:${districtInfo.helpline}`} className="helpline-chip">
+                <span>🏛️ {district} District Helpline:</span>
+                <strong>{districtInfo.helpline}</strong>
+              </a>
             </div>
-          )}
-        </div>
+          </div>
+
+          {/* 5. Escalation & Last Verified Trust Badge */}
+          <div className="guide-escalation-box">
+            <strong>What if your complaint isn&apos;t resolved?</strong>
+            <p>{selectedCat.escalationNote}</p>
+            <div className="guide-escalation-meta">
+              <span>
+                <strong>Appellate Authority:</strong> {selectedCat.escalationOfficer} ({district})
+              </span>
+              <span className="guide-verified-badge">
+                ✓ Official link • Verified • {selectedCat.lastVerified}
+              </span>
+            </div>
+          </div>
+
+          <div className="guide-privacy-note">
+            🔒 <strong>Privacy Notice:</strong> Jan Sahayak is a citizen guidance portal and does not
+            collect or store your personal grievance details here. All complaints are lodged directly
+            on the official Government portal.
+          </div>
+        </section>
       </div>
 
-      {/* Escalation Modal */}
+      {/* Official Escalation Guide Modal (Zero Personal Data Form) */}
       {escalateOpen && (
         <div
-          id="escalateModal"
+          id="escalateGuideModal"
           className="modal-overlay"
           role="dialog"
           aria-modal="true"
           onClick={(e) => {
-            if (e.target.id === "escalateModal") setEscalateOpen(false);
+            if (e.target.id === "escalateGuideModal") setEscalateOpen(false);
           }}
         >
           <div className="modal-card detail-modal-card">
@@ -542,12 +254,13 @@ export default function ComplaintsPage() {
               className="office-badge"
               style={{ background: "var(--danger-soft)", color: "var(--danger-text)" }}
             >
-              Escalation Channel • Bihar Lok Shikayat
+              Appellate &amp; Escalation Guide • {district}
             </span>
-            <h2 style={{ margin: "6px 0", fontSize: "1.18rem" }}>Escalate Unresolved Complaint</h2>
-            <p style={{ fontSize: "0.86rem", color: "var(--text-secondary)" }}>
-              If your {selectedCat.title} grievance has exceeded the SLA ({selectedCat.slaDays}),
-              escalate directly to the appellate authority in <strong>{district}</strong>:
+            <h2 style={{ margin: "6px 0", fontSize: "1.18rem" }}>
+              What if your {selectedCat.title} complaint isn&apos;t resolved?
+            </h2>
+            <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+              {selectedCat.escalationNote}
             </p>
             <div
               style={{
@@ -560,94 +273,37 @@ export default function ComplaintsPage() {
               }}
             >
               <div>
-                <strong>Appellate Officer:</strong> {selectedCat.escalationOfficer}
+                <strong>Appellate Authority:</strong> {selectedCat.escalationOfficer} ({district})
               </div>
               <div style={{ marginTop: "4px" }}>
-                <strong>District Helpline:</strong>{" "}
-                {(CIVIC_DATA.districts[district] || CIVIC_DATA.districts.Sitamarhi).helpline}
+                <strong>{district} District Helpline:</strong>{" "}
+                <a href={`tel:${districtInfo.helpline}`}>{districtInfo.helpline}</a>
               </div>
               <div style={{ marginTop: "4px" }}>
-                <strong>State Lok Shikayat Toll-Free:</strong> 1800-345-6284
+                <strong>Bihar Lok Shikayat Toll-Free:</strong>{" "}
+                <a href="tel:18003456284">1800-345-6284</a>
               </div>
             </div>
-
-            <form className="form-grid" onSubmit={handleEscalationSubmit}>
-              <div className="form-field">
-                <label htmlFor="escName">Citizen Name *</label>
-                <input
-                  id="escName"
-                  type="text"
-                  required
-                  value={escName}
-                  onChange={(e) => setEscName(e.target.value)}
-                  placeholder="Full name"
-                />
-              </div>
-              <div className="form-field">
-                <label htmlFor="escMobile">Mobile Number *</label>
-                <input
-                  id="escMobile"
-                  type="tel"
-                  required
-                  pattern="[0-9]{10}"
-                  maxLength={10}
-                  value={escMobile}
-                  onChange={(e) => setEscMobile(e.target.value)}
-                  placeholder="10-digit mobile"
-                />
-              </div>
-              <div className="form-field full-span">
-                <label htmlFor="escTracking">Tracking ID (Optional)</label>
-                <input
-                  id="escTracking"
-                  type="text"
-                  value={escTracking}
-                  onChange={(e) => setEscTracking(e.target.value)}
-                  placeholder="e.g. BIH-STM-2026-41082"
-                />
-              </div>
-              <div className="form-field full-span">
-                <label htmlFor="escReason">Reason for Escalation *</label>
-                <textarea
-                  id="escReason"
-                  rows="2"
-                  required
-                  value={escReason}
-                  onChange={(e) => setEscReason(e.target.value)}
-                  placeholder="e.g. No action taken within SLA, urgent intervention requested..."
-                />
-              </div>
-              <div
-                className="form-field full-span"
-                style={{ display: "flex", flexWrap: "wrap", gap: "10px", alignItems: "center" }}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "14px" }}>
+              <a
+                href="https://lokshikayat.bihar.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary-pill"
+                style={{ textDecoration: "none" }}
               >
-                <button className="btn-primary-pill" type="submit" disabled={escSaving}>
-                  {escSaving ? "Logging..." : "Log Escalation Request"}
-                </button>
-                <a
-                  href="https://lokshikayat.bihar.gov.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-pill"
-                  style={{ textDecoration: "none" }}
-                >
-                  Bihar Lok Shikayat Portal ↗
-                </a>
-              </div>
-            </form>
-
-            {escResult && (
-              <p
-                style={{
-                  marginTop: "12px",
-                  color: escResult.ok ? "var(--green-deep)" : "var(--danger-text)",
-                  fontWeight: 700,
-                  fontSize: "0.85rem"
-                }}
+                Open Bihar Lok Shikayat Portal ↗
+              </a>
+              <a
+                href="https://pgportal.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline-pill"
+                style={{ textDecoration: "none" }}
               >
-                {escResult.msg}
-              </p>
-            )}
+                Open CPGRAMS Portal ↗
+              </a>
+            </div>
           </div>
         </div>
       )}
