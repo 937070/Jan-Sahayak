@@ -1,55 +1,27 @@
-/* Jan Sahayak (जन सहायक) — Supabase REST Client (Publishable Key Only) */
+import { createClient } from "@supabase/supabase-js";
 
 const SUPABASE_URL =
-  import.meta.env?.VITE_SUPABASE_URL || "https://pkothferkoodretbflrd.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
+  import.meta.env?.VITE_SUPABASE_URL || "https://iwrmqdjbgsvtuawrgvog.supabase.co";
+const SUPABASE_ANON_KEY =
+  import.meta.env?.VITE_SUPABASE_ANON_KEY ||
   import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  "sb_publishable_PcgQlOsQcGE3f_-OhMZU4A_FDnHvddd";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml3cm1xZGpiZ3N2dHVhd3Jndm9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2MTI1NzYsImV4cCI6MjExMzE4ODU3Nn0.ad-8qoyu5Jg0CYWUs2zvzCSB6eGceLaO0yi5z9cVDx4";
 
-function buildHeaders(extra = {}) {
-  return {
-    apikey: SUPABASE_PUBLISHABLE_KEY,
-    Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-    "Content-Type": "application/json",
-    ...extra
-  };
-}
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: false,
+    autoRefreshToken: false
+  }
+});
 
+/**
+ * Inserts a row into a public Supabase table without chaining .select()
+ * so INSERT-only RLS policies succeed cleanly.
+ */
 export async function insertRecord(table, payload) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${encodeURIComponent(table)}`, {
-    method: "POST",
-    headers: buildHeaders({ Prefer: "return=minimal" }),
-    body: JSON.stringify(payload)
-  });
-
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const errJson = await res.json();
-      detail = errJson.message || errJson.hint || detail;
-    } catch (_) {}
-    throw new Error(detail);
+  const { error } = await supabase.from(table).insert(payload);
+  if (error) {
+    throw new Error(error.message || "Unable to save inquiry right now.");
   }
-
   return { ok: true };
-}
-
-export async function trackComplaint(trackingId) {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/track_complaint`, {
-    method: "POST",
-    headers: buildHeaders(),
-    body: JSON.stringify({ p_tracking_id: trackingId })
-  });
-
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const errJson = await res.json();
-      detail = errJson.message || errJson.hint || detail;
-    } catch (_) {}
-    throw new Error(detail);
-  }
-
-  const rows = await res.json();
-  return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
 }

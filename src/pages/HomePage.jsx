@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CIVIC_DATA } from "../data/civicData";
 import { useApp, getDistrictOffices, getGoogleMapsUrl } from "../context/AppContext";
-import { insertRecord } from "../lib/supabase";
+import { supabase } from "../lib/supabase";
 
 const PERSONA_PILLS = [
   { id: "all", label: "✨ All Citizens" },
@@ -115,31 +115,43 @@ export default function HomePage() {
     setInqResult(null);
 
     const code = district.slice(0, 3).toUpperCase();
-    const inquiryRef = `INQ-${code}-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+    const referenceId = `JS-${code}-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const submittedName = inqName.trim();
 
     try {
-      await insertRecord("scheme_inquiries", {
-        inquiry_ref: inquiryRef,
-        scheme_title: inqTopic,
-        persona,
-        district,
-        citizen_name: inqName.trim(),
-        mobile: inqMobile.trim(),
+      const { error } = await supabase.from("scheme_inquiries").insert({
+        reference_id: referenceId,
+        full_name: submittedName,
+        mobile_number: inqMobile.trim(),
+        topic: inqTopic,
         email: inqEmail.trim() || null,
-        notes: inqNotes.trim()
+        message: inqNotes.trim(),
+        district,
+        status: "Received"
       });
+
+      if (error) {
+        throw new Error(error.message || "Unable to submit inquiry.");
+      }
+
       setInqResult({
         ok: true,
-        ref: inquiryRef,
+        ref: referenceId,
         topic: inqTopic,
-        name: inqName.trim()
+        name: submittedName
       });
       setInqName("");
       setInqMobile("");
       setInqEmail("");
       setInqNotes("");
     } catch (err) {
-      setInqResult({ ok: false, error: err.message });
+      setInqResult({
+        ok: false,
+        error:
+          err?.message === "Failed to fetch"
+            ? "Network error while connecting to the server. Please check your internet connection and try again."
+            : err.message || "Could not save your inquiry. Please try again."
+      });
     } finally {
       setInqSaving(false);
     }

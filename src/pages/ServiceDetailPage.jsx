@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { CIVIC_DATA } from "../data/civicData";
 import { useApp } from "../context/AppContext";
-import { insertRecord } from "../lib/supabase";
+import { supabase } from "../lib/supabase";
 
 export default function ServiceDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { district, persona, sendChatMessage } = useApp();
+  const { district, sendChatMessage } = useApp();
 
   const scheme = CIVIC_DATA.schemes.find((s) => s.id === id);
 
@@ -38,25 +38,36 @@ export default function ServiceDetailPage() {
     setResult(null);
 
     const code = district.slice(0, 3).toUpperCase();
-    const inquiryRef = `INQ-${code}-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+    const referenceId = `JS-${code}-2026-${Math.floor(1000 + Math.random() * 9000)}`;
 
     try {
-      await insertRecord("scheme_inquiries", {
-        inquiry_ref: inquiryRef,
-        scheme_id: scheme.id,
-        scheme_title: scheme.title,
-        persona,
+      const { error } = await supabase.from("scheme_inquiries").insert({
+        reference_id: referenceId,
+        full_name: name.trim(),
+        mobile_number: mobile.trim(),
+        topic: scheme.title,
+        email: null,
+        message: notes.trim(),
         district,
-        citizen_name: name.trim(),
-        mobile: mobile.trim(),
-        notes: notes.trim()
+        status: "Received"
       });
-      setResult({ ok: true, ref: inquiryRef });
+
+      if (error) {
+        throw new Error(error.message || "Unable to save inquiry.");
+      }
+
+      setResult({ ok: true, ref: referenceId });
       setName("");
       setMobile("");
       setNotes("");
     } catch (err) {
-      setResult({ ok: false, error: err.message });
+      setResult({
+        ok: false,
+        error:
+          err?.message === "Failed to fetch"
+            ? "Network error while connecting to the server. Please try again."
+            : err.message
+      });
     } finally {
       setSaving(false);
     }
