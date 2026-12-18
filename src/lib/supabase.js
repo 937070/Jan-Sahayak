@@ -1,7 +1,10 @@
 /* Jan Sahayak (जन सहायक) — Supabase REST Client (Publishable Key Only) */
 
-const SUPABASE_URL = "https://yvxuqtzdondzzylsmjhf.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nGFuKbAOMZqTCLPkS3UN0g_OjLcAuFt";
+const SUPABASE_URL =
+  import.meta.env?.VITE_SUPABASE_URL || "https://pkothferkoodretbflrd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY =
+  import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  "sb_publishable_PcgQlOsQcGE3f_-OhMZU4A_FDnHvddd";
 
 function buildHeaders(extra = {}) {
   return {
