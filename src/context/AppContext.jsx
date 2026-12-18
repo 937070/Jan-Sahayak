@@ -51,23 +51,32 @@ function scoreKnowledgeEntry(normalizedText, entry) {
 
 const INITIAL_CHAT = [
   {
-    id: "seed-1",
+    id: "seed-welcome",
     role: "bot",
-    type: "plain",
-    text: "Hello! I am your AI Sahayak. Ask me anything about government schemes, certificates, farmer subsidies, loans, ration cards, or complaints."
-  },
-  {
-    id: "seed-2",
-    role: "user",
-    text: "Am I eligible for a scholarship?"
-  },
-  {
-    id: "seed-3",
-    role: "bot",
-    type: "structured",
-    data: CIVIC_DATA.aiKnowledgeBase[0]
+    type: "chips",
+    text: "Namaste! I am AI Sahayak, your Bihar civic assistant. Ask any question in English, Hindi, or Hinglish — or pick a quick topic below:",
+    chips: AI_QUICK_SUGGESTIONS.slice(0, 4)
   }
 ];
+
+function serializeHistoryForApi(messages) {
+  return messages
+    .filter((m) => m.type !== "typing" && m.id !== "seed-welcome")
+    .slice(-12)
+    .map((m) => {
+      if (m.role === "user") {
+        return { role: "user", text: m.text };
+      }
+      if (m.type === "structured" && m.data) {
+        return {
+          role: "model",
+          text: `${m.data.intro}\nSteps: ${m.data.steps}\nDocuments: ${m.data.documents}\nPortal: ${m.data.portalUrl}`
+        };
+      }
+      return { role: "model", text: m.text || "" };
+    })
+    .filter((m) => m.text && m.text.trim().length > 0);
+}
 
 export function AppProvider({ children }) {
   const [district, setDistrict] = useState("Sitamarhi");
@@ -78,6 +87,7 @@ export function AppProvider({ children }) {
   const [locationGranted, setLocationGranted] = useState(false);
   const [complaints, setComplaints] = useState(() => [...CIVIC_DATA.sampleComplaints]);
   const [chatMessages, setChatMessages] = useState(INITIAL_CHAT);
+  const chatMessagesRef = useRef(INITIAL_CHAT);
   const [welcomeOpen, setWelcomeOpen] = useState(() => {
     try {
       const path = window.location.pathname || "/";
@@ -89,7 +99,13 @@ export function AppProvider({ children }) {
   });
   const [voiceToast, setVoiceToast] = useState({ visible: false, text: "", listening: false });
 
-  const aiTimerRef = useRef(null);
+  const updateChatMessages = useCallback((updater) => {
+    setChatMessages((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      chatMessagesRef.current = next;
+      return next;
+    });
+  }, []);
 
   const dismissWelcome = useCallback(() => {
     setWelcomeOpen(false);
@@ -108,11 +124,12 @@ export function AppProvider({ children }) {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   }, []);
 
-  const findAiResponse = useCallback(
-    (userText) => {
+  const findAiFallbackResponse = useCallback(
+    (userText, previousMessages = []) => {
       const raw = userText.trim();
       const q = raw.toLowerCase().replace(/\s+/g, " ");
 
+      // 1. Score domain intents
       let bestEntry = null;
       let bestScore = 0;
       for (const entry of CIVIC_DATA.aiKnowledgeBase) {
@@ -123,6 +140,27 @@ export function AppProvider({ children }) {
         }
       }
 
+      // 2. Check for follow-up context if user asks "what documents do I need for that?" / "link?" / "steps?"
+      const followUpTerms = ["that", "this", "same", "it", "documents", "required", "apply", "how", "steps", "link", "portal", "eligibility", "kaun sa", "kya lagega", "kaise"];
+      if (bestScore === 0 && followUpTerms.some((t) => matchesTerm(q, t))) {
+        const lastStructured = [...previousMessages]
+          .reverse()
+          .find((m) => m.role === "bot" && m.type === "structured" && m.data);
+        if (lastStructured) {
+          const prevData = lastStructured.data;
+          return {
+            role: "bot",
+            type: "structured",
+            source: "fallback",
+            data: {
+              ...prevData,
+              intro: `Regarding ${prevData.portalLabel}, here are the exact details:`
+            }
+          };
+        }
+      }
+
+      // 3. Nearby Office / District Help Desk intent
       const officeTerms = [
         "office",
         "offices",
@@ -154,17 +192,19 @@ export function AppProvider({ children }) {
         return {
           role: "bot",
           type: "structured",
+          source: "fallback",
           data: {
             intro: `Here are verified public office contacts for ${district}, Bihar:`,
-            steps: `Nearest Police Station: ${policeOff.name} (${policeOff.phone}). Block Office: ${blockOff.name} (${blockOff.phone}). Visit Nearby Offices for Google Maps directions.`,
+            steps: `Nearest Police Station: ${policeOff.name} (${policeOff.phone}). Block Office: ${blockOff.name} (${blockOff.phone}). Open the Nearby Offices page for Google Maps directions.`,
             documents: `Carry Aadhaar Card & any RTPS / application receipt when visiting (${policeOff.address}).`,
             portalLabel: `${district} District Administration Portal`,
-            portalUrl: "https://sitamarhi.nic.in/",
+            portalUrl: "https://sitamarhi.nic.in",
             verifiedDate: CIVIC_DATA.lastUpdated
           }
         };
       }
 
+      // 4. Highest-scoring scheme/service intent
       if (bestEntry && bestScore > 0) {
         if (
           bestEntry.id === "police_complaints" &&
@@ -175,22 +215,27 @@ export function AppProvider({ children }) {
           return {
             role: "bot",
             type: "structured",
+            source: "fallback",
             data: {
               ...bestEntry,
               portalLabel: "Bihar Lok Shikayat Nivaran Portal",
-              portalUrl: "https://lokshikayat.bihar.gov.in/"
+              portalUrl: "https://lokshikayat.bihar.gov.in",
+              secondaryPortalLabel: "CPGRAMS Central Grievance",
+              secondaryPortalUrl: "https://pgportal.gov.in"
             }
           };
         }
-        return { role: "bot", type: "structured", data: bestEntry };
+        return { role: "bot", type: "structured", source: "fallback", data: bestEntry };
       }
 
+      // 5. Greetings, Thanks & General Help
       const thankTerms = ["thanks", "thank you", "thankyou", "thx", "dhanyawad", "shukriya"];
       if (thankTerms.some((t) => matchesTerm(q, t))) {
         return {
           role: "bot",
           type: "chips",
-          text: `You're welcome! Let me know if you need help with any Bihar government service in ${district}. You can also pick a quick topic below:`,
+          source: "fallback",
+          text: `You're welcome! Let me know if you need help with any Bihar government service in ${district}. Pick a quick topic below:`,
           chips: AI_QUICK_SUGGESTIONS.slice(0, 4)
         };
       }
@@ -213,15 +258,18 @@ export function AppProvider({ children }) {
         return {
           role: "bot",
           type: "chips",
-          text: `Namaste! I am AI Sahayak for ${district}, Bihar. I can guide you on eligibility, required documents, and official portals. Choose a topic or type your question:`,
+          source: "fallback",
+          text: `Namaste! I am AI Sahayak for ${district}, Bihar. Ask me about eligibility, required documents, or official portals — or pick a topic below:`,
           chips: AI_QUICK_SUGGESTIONS
         };
       }
 
+      // 6. Polite fallback
       return {
         role: "bot",
         type: "chips",
-        text: `I couldn't find an exact government scheme or service matching "${raw}". Try rephrasing with a topic like scholarships, RTPS certificates, PM-KISAN, loans, ration card, or complaints — or select one below:`,
+        source: "fallback",
+        text: `I couldn't find an exact match for "${raw}". Try asking about scholarships, Student Credit Card, RTPS certificates, PM-KISAN, ration cards, business loans, or complaints — or select one below:`,
         chips: AI_QUICK_SUGGESTIONS
       };
     },
@@ -229,27 +277,69 @@ export function AppProvider({ children }) {
   );
 
   const sendChatMessage = useCallback(
-    (text, channel = "chat") => {
+    async (text, channel = "chat") => {
       const trimmed = (text || "").trim();
       if (!trimmed) return;
+
+      const prevSnapshot = chatMessagesRef.current;
+      const historyForApi = serializeHistoryForApi(prevSnapshot);
 
       const userId = `u-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       const typingId = `t-${Date.now()}`;
 
-      setChatMessages((prev) => [
+      updateChatMessages((prev) => [
         ...prev.filter((m) => m.type !== "typing"),
         { id: userId, role: "user", text: trimmed },
         { id: typingId, role: "bot", type: "typing" }
       ]);
 
-      const reply = findAiResponse(trimmed);
+      let finalReply = null;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: trimmed,
+            history: historyForApi,
+            district,
+            persona
+          })
+        });
+
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload && typeof payload.reply === "string" && payload.reply.trim()) {
+            finalReply = {
+              role: "bot",
+              type: "markdown",
+              text: payload.reply.trim(),
+              source: "gemini",
+              model: payload.model || "gemini",
+              verifiedDate: CIVIC_DATA.lastUpdated
+            };
+          }
+        }
+      } catch (_) {
+        // Network / local preview without /api/chat — fall back cleanly
+      }
+
+      if (!finalReply) {
+        await new Promise((r) => setTimeout(r, 260));
+        finalReply = findAiFallbackResponse(trimmed, prevSnapshot);
+      }
+
+      const botId = `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      updateChatMessages((prev) => [
+        ...prev.filter((m) => m.type !== "typing"),
+        { id: botId, ...finalReply }
+      ]);
+
       const matchedTopic =
-        reply && reply.data
-          ? reply.data.portalLabel
-          : reply.type === "chips"
-          ? "Greeting / Topic Suggestions"
-          : null;
-      const portalUrl = reply && reply.data ? reply.data.portalUrl : null;
+        finalReply.type === "markdown"
+          ? `Gemini AI (${finalReply.model || "gemini"})`
+          : finalReply.data?.portalLabel || "Topic Suggestions";
+      const portalUrl = finalReply.data?.portalUrl || null;
 
       insertRecord("ai_inquiries", {
         district,
@@ -259,82 +349,65 @@ export function AppProvider({ children }) {
         portal_url: portalUrl,
         channel
       }).catch(() => {});
-
-      if (aiTimerRef.current) clearTimeout(aiTimerRef.current);
-      aiTimerRef.current = setTimeout(() => {
-        const botId = `b-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-        setChatMessages((prev) => [
-          ...prev.filter((m) => m.type !== "typing"),
-          { id: botId, ...reply }
-        ]);
-      }, 450);
     },
-    [district, persona, findAiResponse]
+    [district, persona, findAiFallbackResponse, updateChatMessages]
   );
 
   const resetChat = useCallback(() => {
-    if (aiTimerRef.current) clearTimeout(aiTimerRef.current);
-    setChatMessages(INITIAL_CHAT);
-  }, []);
+    updateChatMessages(INITIAL_CHAT);
+  }, [updateChatMessages]);
 
-  const triggerVoiceCapture = useCallback((onTranscript) => {
-    const sampleQueries = [
-      "Am I eligible for a scholarship?",
-      "How to apply for a caste/income certificate?",
-      "PM-KISAN & farmer subsidy help",
-      "Sitamarhi Police Station contact"
-    ];
-
-    setVoiceToast({
-      visible: true,
-      listening: true,
-      text: "Listening... Speak in English or Hindi"
-    });
-
-    const finish = (transcript) => {
-      setVoiceToast({ visible: true, listening: false, text: `Heard: "${transcript}"` });
-      if (onTranscript) onTranscript(transcript);
-      setTimeout(() => {
-        setVoiceToast({ visible: false, listening: false, text: "" });
-      }, 1300);
-    };
-
+  const triggerVoiceCapture = useCallback((onTranscript, lang = "en-IN") => {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      try {
-        const rec = new SpeechRec();
-        rec.lang = "en-IN";
-        rec.interimResults = false;
-        rec.maxAlternatives = 1;
-        let done = false;
-
-        rec.onresult = (ev) => {
-          done = true;
-          finish(ev.results[0][0].transcript);
-        };
-        rec.onerror = () => {
-          if (!done) {
-            done = true;
-            finish(sampleQueries[Math.floor(Math.random() * sampleQueries.length)]);
-          }
-        };
-        rec.start();
-        setTimeout(() => {
-          if (!done) {
-            try {
-              rec.stop();
-            } catch (_) {}
-            done = true;
-            finish(sampleQueries[Math.floor(Math.random() * sampleQueries.length)]);
-          }
-        }, 2800);
-        return;
-      } catch (_) {}
+    if (!SpeechRec) {
+      setVoiceToast({
+        visible: true,
+        listening: false,
+        text: "Voice search requires Google Chrome or Microsoft Edge."
+      });
+      setTimeout(() => {
+        setVoiceToast({ visible: false, text: "", listening: false });
+      }, 3000);
+      return;
     }
 
-    setTimeout(() => {
-      finish(sampleQueries[Math.floor(Math.random() * sampleQueries.length)]);
-    }, 1500);
+    try {
+      const rec = new SpeechRec();
+      rec.lang = lang;
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      setVoiceToast({
+        visible: true,
+        listening: true,
+        text: `Listening (${lang === "hi-IN" ? "Hindi" : "English"})...`
+      });
+
+      rec.onresult = (ev) => {
+        const transcript = ev.results?.[0]?.[0]?.transcript || "";
+        if (transcript && onTranscript) onTranscript(transcript);
+        setVoiceToast({ visible: true, listening: false, text: `Heard: "${transcript}"` });
+        setTimeout(() => setVoiceToast({ visible: false, text: "", listening: false }), 1500);
+      };
+
+      rec.onerror = (ev) => {
+        const msg =
+          ev.error === "not-allowed" || ev.error === "service-not-allowed"
+            ? "Microphone permission denied. Please allow mic access."
+            : "Could not hear clearly. Please try again.";
+        setVoiceToast({ visible: true, listening: false, text: msg });
+        setTimeout(() => setVoiceToast({ visible: false, text: "", listening: false }), 2800);
+      };
+
+      rec.start();
+    } catch (_) {
+      setVoiceToast({
+        visible: true,
+        listening: false,
+        text: "Microphone could not start. Please type your query."
+      });
+      setTimeout(() => setVoiceToast({ visible: false, text: "", listening: false }), 2600);
+    }
   }, []);
 
   return (
