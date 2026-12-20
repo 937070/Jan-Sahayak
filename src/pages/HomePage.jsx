@@ -751,7 +751,7 @@ export default function HomePage() {
               {!founderImgError ? (
                 <img
                   src="/founder.jpg"
-                  alt="Sameer Kumar, Founder & Developer of Jan Sahayak"
+                  alt="Kunal Mehta, Founder & Developer of Jan Sahayak"
                   className="founder-photo"
                   loading="lazy"
                   onError={() => setFounderImgError(true)}
@@ -760,16 +760,16 @@ export default function HomePage() {
                 <div
                   className="founder-photo-fallback"
                   role="img"
-                  aria-label="Sameer Kumar initials"
+                  aria-label="Kunal Mehta initials"
                 >
-                  SK
+                  KM
                 </div>
               )}
             </div>
           </div>
           <div className="founder-content">
             <span className="founder-role-badge">Founder &amp; Developer, Jan Sahayak</span>
-            <h3 className="founder-name">Sameer Kumar</h3>
+            <h3 className="founder-name">Kunal Mehta</h3>
             <p className="founder-background">
               B.Tech CSE Student, Sitamarhi Institute of Technology (SIT), Sitamarhi, Bihar
             </p>
