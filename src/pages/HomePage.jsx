@@ -40,6 +40,7 @@ export default function HomePage() {
   const [inqNotes, setInqNotes] = useState("");
   const [inqSaving, setInqSaving] = useState(false);
   const [inqResult, setInqResult] = useState(null);
+  const [founderImgError, setFounderImgError] = useState(false);
 
   useEffect(() => {
     if (persona !== "all") {
@@ -736,6 +737,48 @@ export default function HomePage() {
             </div>
           )}
         </div>
+      </section>
+
+      {/* Meet the Founder */}
+      <section className="section-block" aria-labelledby="meetFounderHeading">
+        <div className="section-head">
+          <h2 id="meetFounderHeading">Meet the Founder</h2>
+          <span className="founder-eyebrow-pill">Built for Bihar</span>
+        </div>
+        <article className="founder-card">
+          <div className="founder-photo-wrap">
+            <div className="founder-photo-frame">
+              {!founderImgError ? (
+                <img
+                  src="/founder.jpg"
+                  alt="Sameer Kumar, Founder & Developer of Jan Sahayak"
+                  className="founder-photo"
+                  loading="lazy"
+                  onError={() => setFounderImgError(true)}
+                />
+              ) : (
+                <div
+                  className="founder-photo-fallback"
+                  role="img"
+                  aria-label="Sameer Kumar initials"
+                >
+                  SK
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="founder-content">
+            <span className="founder-role-badge">Founder &amp; Developer, Jan Sahayak</span>
+            <h3 className="founder-name">Sameer Kumar</h3>
+            <p className="founder-background">
+              B.Tech CSE Student, Sitamarhi Institute of Technology (SIT), Sitamarhi, Bihar
+            </p>
+            <p className="founder-bio">
+              &ldquo;Built Jan Sahayak to make government schemes, official portals, and citizen
+              guidance simple, accessible, and trustworthy for the people of Bihar.&rdquo;
+            </p>
+          </div>
+        </article>
       </section>
     </div>
   );
